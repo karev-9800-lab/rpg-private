@@ -1,0 +1,326 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 100,
+      "title": "⚔️ СТАТУС КАМПАНИИ",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 14 }, { "color": "green", "value": 30 }] },
+          "unit": "d"
+        }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 1 },
+      "id": 1,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{
+        "rawSql": "SELECT GREATEST((DATE '2027-02-01' - CURRENT_DATE), 0) AS days_to_gate",
+        "format": "table"
+      }],
+      "title": "⏳ Дней до гейта",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "blue", "value": null }] }
+        }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 4, "y": 1 },
+      "id": 2,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{
+        "rawSql": "SELECT total_xp AS xp FROM hero_wallet WHERE id=1",
+        "format": "table"
+      }],
+      "title": "🏆 XP",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "purple", "value": null }] }
+        }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 8, "y": 1 },
+      "id": 3,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{
+        "rawSql": "SELECT current_level AS level FROM hero_wallet WHERE id=1",
+        "format": "table"
+      }],
+      "title": "🎖️ Уровень",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 3 }, { "color": "green", "value": 6 }] },
+          "unit": "mo"
+        }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 12, "y": 1 },
+      "id": 4,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{
+        "rawSql": "WITH s AS (SELECT COALESCE((SELECT value::float FROM finance_settings WHERE key='savings'),0) AS sav, COALESCE((SELECT value::float FROM system_settings WHERE key='monthly_burn'),30000) AS burn) SELECT ROUND(sav / NULLIF(burn,0), 1) AS runway_months FROM s",
+        "format": "table"
+      }],
+      "title": "💧 Runway",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "green", "value": null }] },
+          "unit": "currencyRUB"
+        }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 16, "y": 1 },
+      "id": 5,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{
+        "rawSql": "SELECT COALESCE((SELECT value::float FROM finance_settings WHERE key='savings'), 0) AS savings",
+        "format": "table"
+      }],
+      "title": "💰 Сбережения",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 50 }, { "color": "green", "value": 80 }] },
+          "unit": "percent"
+        }
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 20, "y": 1 },
+      "id": 6,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{
+        "rawSql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE status='completed') / NULLIF(COUNT(*),0), 1) AS pct FROM campaign_log WHERE campaign_key='global-remote' AND act='act1' AND recurrence IS NULL",
+        "format": "table"
+      }],
+      "title": "📦 Акт I",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 6 },
+      "id": 101,
+      "title": "📤 ВОРОНКА ТРУДОУСТРОЙСТВА",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "fillOpacity": 80, "orientation": "horizontal" }
+        }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 7 },
+      "id": 10,
+      "options": { "barWidth": 0.9, "orientation": "horizontal", "showValue": "always" },
+      "targets": [{
+        "rawSql": "SELECT stage, COUNT(*) FILTER (WHERE tx_date >= CURRENT_DATE - 7) AS week, COUNT(*) FILTER (WHERE tx_date >= CURRENT_DATE - 30) AS month FROM job_funnel WHERE tx_date >= CURRENT_DATE - 30 GROUP BY stage ORDER BY CASE stage WHEN 'application' THEN 1 WHEN 'response' THEN 2 WHEN 'interview' THEN 3 WHEN 'offer' THEN 4 ELSE 5 END",
+        "format": "table"
+      }],
+      "title": "Воронка (7д / 30д)",
+      "type": "bargauge"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "bars", "fillOpacity": 50 }
+        }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 7 },
+      "id": 11,
+      "options": { "legend": { "displayMode": "list" } },
+      "targets": [{
+        "rawSql": "SELECT tx_date AS time, COUNT(*) AS applications FROM job_funnel WHERE stage='application' AND tx_date >= CURRENT_DATE - 30 GROUP BY tx_date ORDER BY tx_date",
+        "format": "time_series"
+      }],
+      "title": "Отклики по дням (цель: 5/день)",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 15 },
+      "id": 102,
+      "title": "💰 ФИНАНСЫ",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "line", "fillOpacity": 30 },
+          "unit": "currencyRUB"
+        }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "id": 20,
+      "options": { "legend": { "displayMode": "list" } },
+      "targets": [{
+        "rawSql": "SELECT tx_date AS time, SUM(amount) FILTER (WHERE tx_type='income') AS income, SUM(amount) FILTER (WHERE tx_type='expense') AS expense FROM finance_transactions WHERE tx_date >= CURRENT_DATE - 30 GROUP BY tx_date ORDER BY tx_date",
+        "format": "time_series"
+      }],
+      "title": "Доходы / расходы (30д)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "unit": "currencyRUB"
+        }
+      },
+      "gridPos": { "h": 8, "w": 6, "x": 12, "y": 16 },
+      "id": 21,
+      "options": { "legend": { "displayMode": "list", "placement": "right" }, "pieType": "donut" },
+      "targets": [{
+        "rawSql": "SELECT category, SUM(amount) AS total FROM finance_transactions WHERE tx_type='expense' AND date_trunc('month', tx_date) = date_trunc('month', CURRENT_DATE) GROUP BY category ORDER BY total DESC",
+        "format": "table"
+      }],
+      "title": "Расходы по категориям",
+      "type": "piechart"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 50 }, { "color": "green", "value": 80 }] },
+          "unit": "percent"
+        }
+      },
+      "gridPos": { "h": 8, "w": 6, "x": 18, "y": 16 },
+      "id": 22,
+      "options": { "orientation": "horizontal", "showValue": "always" },
+      "targets": [{
+        "rawSql": "SELECT b.category, ROUND(COALESCE(SUM(t.amount),0) / NULLIF(b.monthly_limit,0) * 100, 1) AS percent FROM finance_budgets b LEFT JOIN finance_transactions t ON t.category = b.category AND t.tx_type='expense' AND date_trunc('month', t.tx_date) = date_trunc('month', CURRENT_DATE) GROUP BY b.category, b.monthly_limit ORDER BY percent DESC",
+        "format": "table"
+      }],
+      "title": "Бюджет vs факт",
+      "type": "bargauge"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 24 },
+      "id": 103,
+      "title": "🔥 ДЕЙЛИКИ И НАСТРОЕНИЕ",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "drawStyle": "line", "fillOpacity": 20, "lineWidth": 3 },
+          "thresholds": { "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 6 }, { "color": "green", "value": 8 }] }
+        }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 25 },
+      "id": 30,
+      "options": { "legend": { "displayMode": "list" } },
+      "targets": [{
+        "rawSql": "SELECT day AS time, mood FROM mood_log WHERE day >= CURRENT_DATE - 30 ORDER BY day",
+        "format": "time_series"
+      }],
+      "title": "Настроение (30д)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 3 }, { "color": "green", "value": 7 }] }
+        }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 25 },
+      "id": 31,
+      "options": { "orientation": "horizontal", "showValue": "always" },
+      "targets": [{
+        "rawSql": "SELECT current_streak AS streak FROM hero_wallet WHERE id=1",
+        "format": "table"
+      }],
+      "title": "🔥 Текущий стрик",
+      "type": "bargauge"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 33 },
+      "id": 104,
+      "title": "📋 ЗАДАЧИ",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "align": "auto" },
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "red", "value": null }] }
+        }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 34 },
+      "id": 40,
+      "options": { "cellHeight": "sm", "showHeader": true },
+      "targets": [{
+        "rawSql": "SELECT task_key, title, due, xp, (CURRENT_DATE - due::date) AS overdue_days FROM campaign_log WHERE campaign_key='global-remote' AND recurrence IS NULL AND status='open' AND due::date < CURRENT_DATE ORDER BY due",
+        "format": "table"
+      }],
+      "title": "🔥 Просроченные",
+      "type": "table"
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "psql" },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "align": "auto" },
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "blue", "value": null }] }
+        }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 34 },
+      "id": 41,
+      "options": { "cellHeight": "sm", "showHeader": true },
+      "targets": [{
+        "rawSql": "SELECT task_key, title, due, xp, act FROM campaign_log WHERE campaign_key='global-remote' AND recurrence IS NULL AND status='open' AND due::date BETWEEN CURRENT_DATE AND CURRENT_DATE + 7 ORDER BY due",
+        "format": "table"
+      }],
+      "title": "📅 Открытые на неделю",
+      "type": "table"
+    }
+  ],
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["rpg", "campaign"],
+  "time": { "from": "now-30d", "to": "now" },
+  "title": "⚔️ Операция: Глобальная удалёнка",
+  "uid": "rpg-campaign-fixed"
+}

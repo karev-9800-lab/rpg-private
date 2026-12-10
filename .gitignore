@@ -10,3 +10,7 @@ tasks.bk/**
 /ollama/ollama_data/*
 /ollama/open-webui_data
 /ollama/open-webui_data_old
+/tasks/postgres_data/
+/tasks/ntfy_data/*
+/tasks/ollama_data/*
+/tasks/grafana_data/*
