@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: nextcloud_db
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    volumes:
+      - ./db:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=Prrt11253      # ПРИДУМАЙТЕ НОВЫЙ ПАРОЛЬ
+      - MYSQL_PASSWORD=Prrt11253#@!           # ПРИДУМАЙТЕ НОВЫЙ ПАРОЛЬ
+      - MYSQL_DATABASE=nextclouddb
+      - MYSQL_USER=nextclouduser
+
+  app:
+    build:
+      dockerfile: Dockerfile
+    container_name: nextcloud_app
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 443:443
+    depends_on:
+      - db
+    volumes:
+      - ./certs:/etc/ssl/private
+      - ./apache-ssl.conf:/etc/apache2/sites-available/default-ssl.conf:ro
+      - ./scripts/enable-ssl.conf.sh:/enable-ssl.sh:ro
+      - ./html:/var/www/html
+      - ./data:/var/www/html/data         # Сюда распакуем старые файлы
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=nextclouddb
+      - MYSQL_USER=nextclouduser
+      - MYSQL_PASSWORD=Prrt11253#@!         # ТОТ ЖЕ ПАРОЛЬ, ЧТО ВЫШЕ
+        #command: /bin/bash -c "chmod +x /enable-ssl.sh && /enable-ssl.sh"

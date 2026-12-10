@@ -1,0 +1,10 @@
+{ "translations": {
+    "Shared" : "გაზიარებული",
+    "Search {category}" : "{category} ძებნა",
+    "Search" : "ძიება",
+    "Retry" : "ვცადოთ ახლიდან",
+    "All" : "ყველა",
+    "Starred" : "ვარსკვლავმინიჭებული",
+    "Filename cannot be empty" : "ფაილის სახელი ვერ იქნება ცარიელი"
+},"pluralForm" :"nplurals=2; plural=(n!=1);"
+}

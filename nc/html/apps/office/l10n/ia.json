@@ -1,0 +1,7 @@
+{ "translations": {
+    "Shared" : "Compartite",
+    "Search" : "Cercar",
+    "All" : "Tote",
+    "Starred" : "Stellate"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}

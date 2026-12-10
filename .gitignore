@@ -5,3 +5,5 @@ venv/
 tasks.bk/**
 /nc/data/
 /navidrome/data/*
+/bots/upwork/profile
+/nc/db/*

@@ -1,0 +1,2 @@
+import{g as s}from"./dav-BVER44hl.chunk.mjs";import{r as o,h as r,i as c}from"./be-tarask-Byvv0Zj7.chunk.mjs";async function u(e,a){const t=await s().getFileContents(e.source,{details:!0,signal:a});return URL.createObjectURL(new Blob([t.data],{type:t.headers["content-type"]}))}function d(e){const a=c(()=>e.file.displayname),t=o(e.file.encodedSource);return r(()=>e.file.encodedSource,n=>{t.value=n}),{filename:a,src:t}}export{u as p,d as u};
+//# sourceMappingURL=useViewerProps-Df514Nl-.chunk.mjs.map

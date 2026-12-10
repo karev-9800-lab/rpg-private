@@ -1,0 +1,8 @@
+OC.L10N.register(
+    "office",
+    {
+    "Shared" : "﻿ಹಂಚಿಕೆಯ",
+    "Search" : "Search",
+    "All" : "﻿ಎಲ್ಲಾ"
+},
+"nplurals=2; plural=(n > 1);");
