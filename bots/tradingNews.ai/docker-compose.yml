@@ -1,0 +1,30 @@
+services:
+  trading_bot:
+    build: .
+    container_name: trading_bot
+    environment:
+      - DB_HOST=rpg_postgres
+      - DB_NAME=trading_bot
+      - DB_USER=rpg_user
+      - DB_PASSWORD=rpg_password
+      - DB_PORT=5432
+      - NTFY_URL=http://rpg_ntfy:80/trading_signals
+      - NTFY_ENABLED=true
+      - INITIAL_BALANCE=10000
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./logs:/app/logs
+      - ./trading_bot.py:/app/trading_bot.py
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - rpg_network_share
+      - trading_network
+
+networks:
+  rpg_network_share:
+    external: true
+  trading_network:
+    external: true
+    name: trading_network

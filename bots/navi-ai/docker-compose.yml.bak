@@ -1,0 +1,30 @@
+services:
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # Music AI Manager (контейнеризированные скрипты)
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  music-ai:
+    build: ./
+    container_name: music-ai
+    restart: unless-stopped
+    environment:
+      - LIDARR_URL=http://lidarr:8686/lidarr
+      - LIDARR_API_KEY=c9474c4f7a37492aa0f33027921323c1
+      - OLLAMA_URL=http://ollama:11434/api/generate
+      - OLLAMA_MODEL=qwen2.5:3b
+      - NAVIDROME_URL=http://navidrome:4533/navi
+      - NAVIDROME_USERNAME=prrt
+      - NAVIDROME_PASSWORD=Prrt11253
+      - MUSIC_DIR=/music
+      - MUSIC_ROOT_PATH=/music
+      - QUALITY_PROFILE_ID=1
+      - METADATA_PROFILE_ID=1
+    volumes:
+      - "/home/karev/docker/nc/data/prrt/files/archive/Музыка:/music"
+      - "./recommend_artists.py:/app/recommend_artists.py"
+      - "./generate_playlists.py:/app/generate_playlists.py"
+    networks:
+      - media-network
+
+networks:
+  media-network:
+    external: true

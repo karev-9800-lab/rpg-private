@@ -1,0 +1,26 @@
+services:
+  # Запуск основного сервиса v9.1 (отправка уведомлений)
+  qwen-v9-service:
+    build: .
+    container_name: qwen_v9_standalone
+    command: python qwen_bot_v9_standalone_service.py --once
+    volumes:
+      # Монтируем runtime, чтобы сохранять логи, состояние и читать telegram.env
+      - ./runtime:/app/runtime
+    environment:
+      - TZ=UTC
+    restart: "no"
+
+  # Запуск быстрого сканера v9.2-fast
+  qwen-v9-fast-scanner:
+    build: .
+    container_name: qwen_v9_2_fast_scanner
+    command: python qwen_v9_2_fast_scanner.py
+    restart: "no"
+
+  # Запуск всех тестов
+  qwen-v9-tests:
+    build: .
+    container_name: qwen_v9_tests
+    command: python -m unittest discover -p "test_*.py"
+    restart: "no"

@@ -1,0 +1,35 @@
+services:
+  upwork-monitor:
+    build: .
+    container_name: upwork_voip_monitor
+    entrypoint: ["/bin/sh", "-c", "while true; do xvfb-run -a --server-args='-screen 0 1920x1080x24' python monitor.py; sleep 1600; done"]
+    volumes:
+      - ./seen_jobs.json:/app/seen_jobs.json
+      - ./debug:/app/debug
+      - ./monitor.py:/app/monitor.py:ro
+      - ./profile:/app/profile
+    environment:
+      - NTFY_URL=http://rpg_ntfy/upwork_alerts
+      # Раскомментируй, если на ntfy включена авторизация:
+      # - NTFY_USER=your_user
+      # - NTFY_PASS=your_password
+    restart: unless-stopped
+    networks:
+      - rpg_network
+
+  upwork-login:
+    build: .
+    profiles: ["tools"]
+    command: bash login.sh
+    ports:
+      - "6080:6080"
+    volumes:
+      - ./profile:/app/profile
+      - ./login.py:/app/login.py:ro
+    networks:
+      - rpg_network
+
+networks:
+  rpg_network:
+    external: true
+    name: rpg_network_share

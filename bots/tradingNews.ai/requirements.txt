@@ -1,0 +1,21 @@
+# Асинхронные HTTP-запросы
+aiohttp>=3.9.0
+
+# Получение рыночных данных (Yahoo Finance)
+yfinance>=0.2.31
+
+# Анализ данных
+pandas>=2.0.0
+numpy>=1.24.0
+
+# RSS-фиды новостей
+feedparser>=6.0.0
+
+# HTTP-запросы для уведомлений
+requests>=2.31.0
+
+# Переменные окружения
+python-dotenv>=1.0.0
+
+# База данных PostgreSQL (опционально)
+psycopg2-binary>=2.9.0

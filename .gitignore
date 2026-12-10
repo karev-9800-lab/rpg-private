@@ -1,0 +1,7 @@
+*.pyc
+__pycache__
+venv/
+.gitlab-ci.yml.bk
+tasks.bk/**
+/nc/data/
+/navidrome/data/*

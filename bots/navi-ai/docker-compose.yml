@@ -1,0 +1,56 @@
+services:
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # Music AI Manager (контейнеризированные скрипты)
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  music-ai:
+    build: ./
+    container_name: music-ai
+    restart: unless-stopped
+    environment:
+      - LIDARR_URL=${LIDARR_URL}
+      - LIDARR_API_KEY=${LIDARR_API_KEY}
+      - NAVIDROME_URL=${NAVIDROME_URL}
+      - NAVIDROME_USERNAME=${NAVIDROME_USERNAME}
+      - NAVIDROME_PASSWORD=${NAVIDROME_PASSWORD}
+      - OLLAMA_URL=${OLLAMA_URL}
+      - OLLAMA_MODEL=${OLLAMA_MODEL}
+      - MUSIC_DIR=${MUSIC_DIR}
+      - MUSIC_ROOT_PATH=${MUSIC_DIR}
+      - QUALITY_PROFILE_ID=1
+      - METADATA_PROFILE_ID=1
+    volumes:
+      - "${HOST_MUSIC_PATH}:${MUSIC_DIR}"
+      - "./:/app/"
+    networks:
+      - media-network
+      - rpg_network_share
+
+  ntfy-bot:
+    build: ./
+    container_name: ntfy-playlist-bot
+    restart: unless-stopped
+    environment:
+      - NTFY_URL=${NTFY_URL}
+      - NTFY_REQUEST_TOPIC=${NTFY_REQUEST_TOPIC}
+      - NTFY_RESPONSE_TOPIC=${NTFY_RESPONSE_TOPIC}
+      - NTFY_TOKEN=${NTFY_TOKEN}
+      - NAVIDROME_URL=${NAVIDROME_URL}
+      - NAVIDROME_USERNAME=${NAVIDROME_USERNAME}
+      - NAVIDROME_PASSWORD=${NAVIDROME_PASSWORD}
+      - OLLAMA_URL=${OLLAMA_URL}
+      - OLLAMA_MODEL=${OLLAMA_MODEL}
+      - MUSIC_DIR=${MUSIC_DIR}
+    volumes:
+      - "${HOST_MUSIC_PATH}:${MUSIC_DIR}"
+      - "./:/app"
+    networks:
+      - media-network
+      - rpg_network_share
+    # ВАЖНО: Эта команда реально запускает бота!
+    command: python /app/ntfy_playlist_bot.py
+
+networks:
+  media-network:
+    external: true
+  rpg_network_share:
+    external: true

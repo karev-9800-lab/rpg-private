@@ -1,0 +1,11 @@
+# актив|интервал_минут|причина
+# Товары: нефть, золото, серебро, газ, медь, пшеница, кукуруза, соя, кофе, сахар, хлопок, платина, палладий
+# Крипта: bitcoin, ethereum, usdt, usdc
+# Валюты: рубль-доллар, yuanrub
+# Индексы: imoex, nasdaq100, sp500_fut, dow_fut, russell2000, dax, ftse100, nikkei, hangseng, shanghai
+
+bitcoin|60|BTC
+золото|60|Gold
+нефть|60|Brent
+nasdaq100|60|NQ
+imoex|5|imoex
