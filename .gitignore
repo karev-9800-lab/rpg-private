@@ -7,3 +7,6 @@ tasks.bk/**
 /navidrome/data/*
 /bots/upwork/profile
 /nc/db/*
+/ollama/ollama_data/*
+/ollama/open-webui_data
+/ollama/open-webui_data_old

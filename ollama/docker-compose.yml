@@ -1,0 +1,65 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ./ollama_data:/root/.ollama
+    networks:
+      - nc_nextcloud_network
+      - trading_network
+      - tasks_rpg_network
+      - media-network
+    environment:
+      - OLLAMA_SPEED=3000  # скорость в кбит/с (по умолчанию 500)
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_ORIGINS=*
+      - OLLAMA_MODELS=/root/.ollama/models
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:11434/api/tags || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "3100:8080"
+    volumes:
+      - ./open-webui_data:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:-your-secret-key-change-me}
+      - WEBUI_AUTH=true
+      - RAG_EMBEDDING_ENGINE=ollama
+      - RAG_EMBEDDING_MODEL=nomic-embed-text
+      - RAG_EMBEDDING_BASE_URL=http://ollama:11434
+      - ENABLE_RAG_WEB_SEARCH=false
+    networks:
+      - nc_nextcloud_network
+      - trading_network
+      - tasks_rpg_network
+      - media-network
+    depends_on:
+      - ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+networks:
+  nc_nextcloud_network:
+    external: true
+  trading_network:
+    external: true
+    name: trading_network
+  tasks_rpg_network:
+    external: true
+  media-network:
+    external: true
