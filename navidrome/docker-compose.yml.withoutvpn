@@ -1,0 +1,78 @@
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    user: 1000:1000 # should be owner of volumes
+    ports:
+      - "4533:4533"
+    restart: unless-stopped
+      #environment:
+      # Optional: put your config options customization here. Examples:
+      # ND_LOGLEVEL: debug
+    volumes:
+      - "./data:/data"
+      - "/mnt/nextcloud/data/prrt/files/archive/Музыка/:/music:ro"
+    environment:
+      - ND_MUSICFOLDER=/music
+      - ND_PLAYLISTSPATH=/music/Playlists   # Замените на ваш путь
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # qBittorrent (торрент-клиент)
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # Веб-интерфейс
+      - "6881:6881"   # Входящие соединения
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Moscow
+    volumes:
+      - "./qbit-cfg:/config"
+      - "/mnt/nextcloud/data/prrt/files/archive/Музыка/torrents':/downloads"      # Папка для загрузок
+    networks:
+      - media-network
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # Prowlarr (управление торрент-трекерами)
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    restart: unless-stopped
+    ports:
+      - "9696:9696"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Moscow
+    volumes:
+      - "./prowlarr_config:/config"
+    networks:
+      - media-network
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # Lidarr (менеджер музыки)
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  lidarr:
+    image: ghcr.io/hotio/lidarr:pr-plugins
+    container_name: lidarr
+    restart: unless-stopped
+    ports:
+      - "8686:8686"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Moscow
+    volumes:
+      - "./lidarr_config:/config"
+      - "/mnt/nextcloud/data/prrt/files/archive/Музыка/torrents':/downloads"      # Откуда берем скачанное
+      - "/mnt/nextcloud/data/prrt/files/Музыка/:/music"
+    networks:
+      - media-network
+
+networks:
+  media-network:
+    external: true

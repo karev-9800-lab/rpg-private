@@ -1,0 +1,37 @@
+{"timestamp":"2026-05-01 09:25:41.118","source":"Server.js:220","message":"=== Starting Server ===","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.126","source":"Server.js:143","message":"[Server] Init v2.33.2","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.128","source":"Server.js:144","message":"[Server] Node.js Version: v20.20.2","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.131","source":"Server.js:145","message":"[Server] Platform: linux","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.136","source":"Server.js:146","message":"[Server] Arch: arm64","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.215","source":"Database.js:217","message":"[Database] Initializing db at \"/config/absdatabase.sqlite\"","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.509","source":"Database.js:292","message":"[Database] Loading extension /usr/local/lib/nusqlite3/libnusqlite3.so","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.514","source":"Database.js:300","message":"[Database] Successfully loaded extension /usr/local/lib/nusqlite3/libnusqlite3.so","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.517","source":"Database.js:269","message":"[Database] Db supports unaccent and unicode foldings","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.521","source":"Database.js:273","message":"[Database] Db connection was successful","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:41.589","source":"MigrationManager.js:82","message":"[MigrationManager] Database is already up to date.","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:42.789","source":"Database.js:201","message":"[Database] Db initialized with models: user, session, apiKey, library, libraryFolder, book, podcast, podcastEpisode, libraryItem, mediaProgress, series, bookSeries, author, bookAuthor, collection, collectionBook, playlist, playlistMediaItem, device, playbackSession, feed, feedEpisode, setting, customMetadataProvider, mediaItemShare","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:43.110","source":"Database.js:207","message":"[Database] running ANALYZE","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:43.163","source":"Database.js:209","message":"[Database] ANALYZE completed","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:43.175","source":"LogManager.js:71","message":"[LogManager] Init current daily log filename: 2026-05-01.txt","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:43.257","source":"BackupManager.js:327","message":"[BackupManager] 0 Backups Found","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:43.264","source":"BackupManager.js:77","message":"[BackupManager] Auto Backups are disabled","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 09:25:43.431","source":"Server.js:423","message":"Listening on port :80","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.042","source":"Server.js:220","message":"=== Starting Server ===","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.054","source":"Server.js:143","message":"[Server] Init v2.34.0","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.057","source":"Server.js:144","message":"[Server] Node.js Version: v20.20.2","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.060","source":"Server.js:145","message":"[Server] Platform: linux","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.066","source":"Server.js:146","message":"[Server] Arch: arm64","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.183","source":"Database.js:217","message":"[Database] Initializing db at \"/config/absdatabase.sqlite\"","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.632","source":"Database.js:292","message":"[Database] Loading extension /usr/local/lib/nusqlite3/libnusqlite3.so","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.643","source":"Database.js:300","message":"[Database] Successfully loaded extension /usr/local/lib/nusqlite3/libnusqlite3.so","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.646","source":"Database.js:269","message":"[Database] Db supports unaccent and unicode foldings","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:23:59.650","source":"Database.js:273","message":"[Database] Db connection was successful","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:24:00.237","source":"MigrationManager.js:130","message":"[MigrationManager] No migrations to run.","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:24:01.867","source":"Database.js:201","message":"[Database] Db initialized with models: SequelizeMeta, user, session, apiKey, library, libraryFolder, book, podcast, podcastEpisode, libraryItem, mediaProgress, series, bookSeries, author, bookAuthor, collection, collectionBook, playlist, playlistMediaItem, device, playbackSession, feed, feedEpisode, setting, customMetadataProvider, mediaItemShare","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:24:02.253","source":"Database.js:405","message":"[Database] Server upgrade detected from 2.33.2 to 2.34.0","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:24:02.309","source":"Database.js:207","message":"[Database] running ANALYZE","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:24:02.337","source":"Database.js:209","message":"[Database] ANALYZE completed","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:24:02.345","source":"LogManager.js:71","message":"[LogManager] Init current daily log filename: 2026-05-01.txt","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:24:02.455","source":"BackupManager.js:327","message":"[BackupManager] 0 Backups Found","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:24:02.459","source":"BackupManager.js:77","message":"[BackupManager] Auto Backups are disabled","levelName":"INFO","level":2}
+{"timestamp":"2026-05-01 14:24:02.763","source":"Server.js:423","message":"Listening on port :80","levelName":"INFO","level":2}

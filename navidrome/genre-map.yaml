@@ -1,0 +1,136 @@
+#~/docker/navidrome/genre-map.yaml
+version: 1
+
+map:
+  # ── 1active: Workout ──────────────────────────────────────────
+  "Metal":                    {playlists: ["1active"]}
+  "Heavy Metal":              {playlists: ["1active"]}
+  "Hard Rock":                {playlists: ["1active"]}
+  "Alternative Metal":        {playlists: ["1active"]}
+  "Nu Metal":                 {playlists: ["1active"]}
+  "Industrial Metal":         {playlists: ["1active"]}
+  "Progressive Metal":        {playlists: ["1active"]}
+  "Rap Metal":                {playlists: ["1active"]}
+  "Rap Rock":                 {playlists: ["1active"]}
+  "Rapcore":                  {playlists: ["1active"]}
+  "Post-Grunge":              {playlists: ["1active"]}
+  "Post-Hardcore":            {playlists: ["1active"]}
+  "Melodic Hardcore":         {playlists: ["1active"]}
+  "Hardcore Punk":            {playlists: ["1active"]}
+  "Djent":                    {playlists: ["1active"]}
+  "punk":                     {playlists: ["1active"]}
+  "Hip Hop":                  {playlists: ["1active"], aliases: ["hip-hop"]}
+  "Rap":                      {playlists: ["1active"]}
+  "Pop Rap":                  {playlists: ["1active"]}
+  "Gangsta Rap":              {playlists: ["1active"]}
+  "rusrap":                   {playlists: ["1active"]}
+  "Hardcore Hip Hop":         {playlists: ["1active"]}
+  "Conscious Hip Hop":        {playlists: ["1active"]}
+  "Alternative Hip Hop":      {playlists: ["1active"]}
+  "Alternative Rock":         {playlists: ["1active"], aliases: ["Alt Rock"]}
+  "Post-Punk Revival":        {playlists: ["1active"]}
+  "Neo-Psychedelia":          {playlists: ["1active"]}
+  "Psychedelic":              {playlists: ["1active"]}
+  "Alternative & Indie":      {playlists: ["1active"]}
+
+  # ── 2jog: Fat Burn (Phonk & Bass & Metalcore) ─────────────────
+  "Metalcore":                {playlists: ["2jog"]}
+  "Melodic Metalcore":        {playlists: ["2jog"]}
+  "Progressive Metalcore":    {playlists: ["2jog"]}
+  "Deathcore":                {playlists: ["2jog"]}
+  "Trap":                     {playlists: ["2jog"], aliases: ["hard trap"]}
+  "Drift Phonk":              {playlists: ["2jog"]}
+  "phonkgenre":               {playlists: ["2jog"]}
+  "Electro":                  {playlists: ["2jog"]}
+  "house":                    {playlists: ["2jog"]}
+  "Electro House":            {playlists: ["2jog"], aliases: ["bass house"]}
+  "Progressive House":        {playlists: ["2jog"]}
+  "Techno":                   {playlists: ["2jog"]}
+  "Trance":                   {playlists: ["2jog"]}
+  "Big Beat":                 {playlists: ["2jog"]}
+  "Breakbeat":                {playlists: ["2jog"]}
+
+  # ── 1quit: Спокойный (Work & Drive) ───────────────────────────
+  "Synthwave":                {playlists: ["1quit"], aliases: ["retrowave"]}
+  "Synth-Pop":                {playlists: ["1quit"]}
+  "Electropop":               {playlists: ["1quit"]}
+  "Indietronica":             {playlists: ["1quit"]}
+  "Downtempo":                {playlists: ["1quit", "1sad"]}
+  "Dream Pop":                {playlists: ["1quit"]}
+  "Shoegaze":                 {playlists: ["1quit"]}
+  "Chillwave":                {playlists: ["1quit"]}
+
+  # ── 2night: Cyberpunk (Dark Drive) ────────────────────────────
+  "Darksynth":                {playlists: ["2night"]}
+  "Dark Wave":                {playlists: ["2night"], aliases: ["darkwave"]}
+  "Electro-Industrial":       {playlists: ["2night"]}
+  "Industrial Rock":          {playlists: ["2night"]}
+  "Post-Industrial":          {playlists: ["2night"]}
+  "Minimal Synth":            {playlists: ["2night"]}
+  "New Wave":                 {playlists: ["2night"]}
+  "EBM":                      {playlists: ["2night"]}
+
+  # ── 2homedeal: Cleaning (Indie & Pop-Rock) ────────────────────
+  "Punk Rock":                {playlists: ["2homedeal"]}
+  "Pop Punk":                 {playlists: ["2homedeal"]}
+  "Ska Punk":                 {playlists: ["2homedeal"]}
+  "Skate Punk":               {playlists: ["2homedeal"]}
+  "Indie Rock":               {playlists: ["2homedeal"]}
+  "Pop Rock":                 {playlists: ["2homedeal"]}
+  "Post-Britpop":             {playlists: ["2homedeal"]}
+  "Disco":                    {playlists: ["2homedeal"]}
+  "Dance":                    {playlists: ["2homedeal"], aliases: ["Танцевальная"]}
+
+  # ── 1sad: Грустная (Sad & Ambient) ────────────────────────────
+  "Trip Hop":                 {playlists: ["1sad"]}
+  "Ballad":                   {playlists: ["1sad"]}
+  "Singer-Songwriter":        {playlists: ["1sad", "2morning"]}
+  "Blues":                    {playlists: ["1sad"]}
+
+  # ── 2morning: Vinyl Morning (Jazz & Lo-Fi) ────────────────────
+  "Vocal Jazz":               {playlists: ["2morning"]}
+  "Contemporary Jazz":        {playlists: ["2morning"]}
+  "Jazz Pop":                 {playlists: ["2morning"]}
+  "Soul":                     {playlists: ["2morning"]}
+  "R&B":                      {playlists: ["2morning"]}
+  "Contemporary R&B":         {playlists: ["2morning"]}
+  "Folk":                     {playlists: ["2morning"]}
+  "Indie Folk":               {playlists: ["2morning"]}
+  "Acoustic Rock":            {playlists: ["2morning"]}
+
+  # ── Широкие (НЕ ИСПОЛЬЗОВАТЬ как правила) ─────────────────────
+  "Rock":                     {playlists: [], reason: "1788 треков, от баллады до хард-рока"}
+  "Electronic":               {playlists: [], reason: "1037, течёт в Electronic Rock/Electronicore"}
+  "Pop":                      {playlists: [], reason: "991, течёт в Pop Rap/Pop Punk"}
+  "Alternative":              {playlists: [], reason: "140, generic"}
+  "Instrumental":             {playlists: [], reason: "течёт в Instrumental Hip Hop"}
+  "Classical":                {playlists: [], reason: "течёт в Indian/Hindustani Classical"}
+  "Piano":                    {playlists: [], reason: "течёт в Piano Rock (45)"}
+  "Minimal":                  {playlists: [], reason: "течёт в Minimal Synth"}
+  "Jazz":                     {playlists: [], reason: "течёт в Jazz Rap (17)"}
+  "Funk":                     {playlists: [], reason: "решить: только Funk или Funk Metal тоже"}
+  "Другое":                   {playlists: [], reason: "мусорный тег"}
+  "Металл":                   {playlists: [], reason: "дубль Metal"}
+  "Рок":                      {playlists: [], reason: "дубль Rock"}
+  "electronics":              {playlists: [], reason: "мусорный тег"}
+  "Alt metal Rock":           {playlists: [], reason: "мусорный тег"}
+  "Metalcore Rock":           {playlists: [], reason: "мусорный тег"}
+  "metalcoregenre":           {playlists: [], reason: "мусорный тег"}
+
+never_merge:
+  - ["Rock", "Post-Rock"]
+  - ["Rock", "Piano Rock"]
+  - ["Trap", "Hard Trap"]
+  - ["Ambient", "Dark Ambient"]
+  - ["Synthwave", "Darksynth"]
+  - ["Classical", "Indian Classical"]
+
+special:
+  1travel:
+    mode: behavioral-only
+    rules:
+      - {any: [{gt: {rating: 4}}, {is: {loved: true}}]}
+  meditation:
+    mode: guarded-genres
+    genres: ["ambient", "new age"]
+    bpm_cap: 80

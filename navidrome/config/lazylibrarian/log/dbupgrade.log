@@ -1,0 +1,29 @@
+Thu Apr 16 21:14:11 2026 v60: Creating new database, version 89
+Thu Apr 16 21:14:11 2026 v65: Adding Reading,Abandoned columns to users table
+Thu Apr 16 21:14:11 2026 v66: Creating subscribers table
+Thu Apr 16 21:14:11 2026 v67: Adding Prefs to users table
+Thu Apr 16 21:14:11 2026 v68: Adding Completed to wanted table
+Thu Apr 16 21:14:11 2026 v72: Adding HaveEBooks and HaveAudioBooks to authors table
+Thu Apr 16 21:14:11 2026 v73: Adding gr_id to series table
+Thu Apr 16 21:14:11 2026 v74: Adding Theme to users table
+Thu Apr 16 21:14:11 2026 v75: Adding ol_id to authors table
+Thu Apr 16 21:14:11 2026 v76: Adding Label to wanted table
+Thu Apr 16 21:14:11 2026 v77: Adding Genre to magazine/comic tables
+Thu Apr 16 21:14:11 2026 v79: Adding Source to series table
+Thu Apr 16 21:14:11 2026 v80: Creating unauthorised table
+Thu Apr 16 21:14:11 2026 v81: Adding ol_id and gb_id to books table
+Thu Apr 16 21:14:11 2026 v82: Adding reading tables
+Thu Apr 16 21:14:11 2026 v83: Adding hc_id to author, books and users tables
+Thu Apr 16 21:14:12 2026 v84: Updating reading tables
+Thu Apr 16 21:14:12 2026 v85: Updating series,member,seriesauthors tables
+Thu Apr 16 21:14:12 2026 v86: Adding language to magazines tables
+Thu Apr 16 21:14:12 2026 v87: Adding hc_token column to users table
+Thu Apr 16 21:14:12 2026 v88: Adding bookauthors table
+Thu Apr 16 21:14:12 2026 v88: updating bookauthors from 0 book entries
+Thu Apr 16 21:14:12 2026 v89: Adding dnb_id column to books table
+Thu Apr 16 21:14:12 2026 Changed: 24
+Thu Apr 16 21:14:12 2026: Cleaning Database
+Thu Apr 16 21:14:12 2026: Database updated to version 89
+Fri Apr 24 13:02:51 2026 v65: Adding Reading,Abandoned columns to users table
+Fri Apr 24 13:02:51 2026 v73: Adding gr_id to series table
+Fri Apr 24 13:02:51 2026 Changed: 2

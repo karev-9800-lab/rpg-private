@@ -1,0 +1,19 @@
+{"timestamp":"2026-04-24 13:02:35.877","source":"Server.js:220","message":"=== Starting Server ===","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:35.879","source":"Server.js:143","message":"[Server] Init v2.33.2","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:35.879","source":"Server.js:144","message":"[Server] Node.js Version: v20.20.2","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:35.880","source":"Server.js:145","message":"[Server] Platform: linux","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:35.881","source":"Server.js:146","message":"[Server] Arch: arm64","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:35.958","source":"Database.js:217","message":"[Database] Initializing db at \"/config/absdatabase.sqlite\"","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:36.047","source":"Database.js:292","message":"[Database] Loading extension /usr/local/lib/nusqlite3/libnusqlite3.so","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:36.050","source":"Database.js:300","message":"[Database] Successfully loaded extension /usr/local/lib/nusqlite3/libnusqlite3.so","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:36.050","source":"Database.js:269","message":"[Database] Db supports unaccent and unicode foldings","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:36.052","source":"Database.js:273","message":"[Database] Db connection was successful","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:37.004","source":"MigrationManager.js:130","message":"[MigrationManager] No migrations to run.","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:38.037","source":"Database.js:201","message":"[Database] Db initialized with models: SequelizeMeta, user, session, apiKey, library, libraryFolder, book, podcast, podcastEpisode, libraryItem, mediaProgress, series, bookSeries, author, bookAuthor, collection, collectionBook, playlist, playlistMediaItem, device, playbackSession, feed, feedEpisode, setting, customMetadataProvider, mediaItemShare","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:38.449","source":"Database.js:405","message":"[Database] Server upgrade detected from 2.33.1 to 2.33.2","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:38.716","source":"Database.js:207","message":"[Database] running ANALYZE","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:39.160","source":"Database.js:209","message":"[Database] ANALYZE completed","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:39.170","source":"LogManager.js:71","message":"[LogManager] Init current daily log filename: 2026-04-24.txt","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:39.254","source":"BackupManager.js:327","message":"[BackupManager] 0 Backups Found","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:39.258","source":"BackupManager.js:77","message":"[BackupManager] Auto Backups are disabled","levelName":"INFO","level":2}
+{"timestamp":"2026-04-24 13:02:39.438","source":"Server.js:423","message":"Listening on port :80","levelName":"INFO","level":2}

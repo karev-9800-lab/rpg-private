@@ -1,0 +1,182 @@
+Подключение OK: http://127.0.0.1:4533/navi  (пользователь prrt)
+
+жанров всего: 287 | групп после склейки: 278 | треков с жанром: 18911
+
+--- ВАРИАНТЫ НАПИСАНИЯ (склеятся автоматически) ---
+  alternativerock      'Alternative Rock':975 | 'Alternative-Rock':38
+  hiphop               'Hip Hop':514 | 'Hip-Hop':87
+  alternativemetal     'Alternative Metal':502 | 'alternativemetal':1
+  synthpop             'Synth-Pop':210 | 'Synthpop':22
+  alternativeandindie  'Alternative & Indie':212 | 'Alternative and indie':10
+  numetal              'Nu Metal':148 | 'Nu-Metal':9 | 'numetal':8
+  raprock              'Rap Rock':131 | 'Rap-Rock':2
+  altrock              'Alt Rock':16 | 'Alt. Rock':15
+
+--- ТОП-40 ПО ЧИСЛУ ТРЕКОВ ---
+    1788  'Rock'
+    1037  'Electronic'
+     991  'Pop'
+     975  'Alternative Rock'
+     598  'Metal'
+     514  'Hip Hop'
+     502  'Alternative Metal'
+     405  'Hard Rock'
+     396  'Synthwave'
+     353  'Pop Rock'
+     330  'Indie Rock'
+     250  'Alternative Pop'
+     249  'Indie Pop'
+     248  'Pop Rap'
+     237  'Darksynth'
+     235  'Metalcore'
+     232  'Heavy Metal'
+     212  'Alternative & Indie'
+     211  'Industrial Metal'
+     210  'Rap'
+     210  'Synth-Pop'
+     196  'Post-Grunge'
+     190  'Electropop'
+     178  'punk'
+     172  'R&B'
+     159  'Pop Punk'
+     156  'Punk Rock'
+     148  'Nu Metal'
+     148  'Neo-Psychedelia'
+     140  'Alternative'
+     134  'Post-Hardcore'
+     133  'Indietronica'
+     132  'Soul'
+     131  'Rap Rock'
+     131  'Art Pop'
+     127  'Big Beat'
+     125  'Electro'
+     121  'house'
+     121  'Hardcore Hip Hop'
+     118  'Downtempo'
+
+--- НЕВИДИМЫЕ СИМВОЛЫ / ПРОБЕЛЫ ПО КРАЯМ ---
+  нет
+
+--- РУССКИЕ ЖАНРЫ (риск: LIKE не сворачивает регистр кириллицы) ---
+       1  'Другое'
+       1  'Металл'
+       1  'Рок'
+
+======================================================================
+ПРАВИЛА .nsp ПРОТИВ РЕАЛЬНОЙ БИБЛИОТЕКИ  (12 файлов)
+======================================================================
+
+[1active.nsp] Активный (Workout)
+  правил: 11 | ловит жанров: 105 | ~треков: 9703  (с двойным счётом мультижанров)
+  ! протечка: contains 'rock' ловит также 'Alternative Rock'(975) 'Hard Rock'(405) 'Pop Rock'(353) 'Indie Rock'(330) 'Punk Rock'(156) 'Rap Rock'(131) 'Electronic Rock'(105) 'Psychedelic Rock'(88)
+  ! протечка: contains 'alternative' ловит также 'Alternative Rock'(975) 'Alternative Metal'(502) 'Alternative Pop'(250) 'Alternative & Indie'(212) 'Alternative Dance'(118) 'Alternative Hip Hop'(68) 'Alternative-Rock'(38) 'Alternative Punk'(28)
+  ! протечка: contains 'rap' ловит также 'Pop Rap'(248) 'Rap Rock'(131) 'Trap'(109) 'Gangsta Rap'(67) 'rusrap'(59) 'Rap Metal'(48) 'Hip Hop Rap'(38) 'Rapcore'(26)
+  ! протечка: contains 'hip-hop' ловит также 'Ragga Hip-Hop'(1)
+  ! протечка: contains 'funk' ловит также 'Synth Funk'(43) 'Funky Breaks'(22) 'Electro-Funk'(10) 'Funk Rock'(6) 'Funk Metal'(4) 'G-Funk'(3)
+  ! протечка: contains 'metal' ловит также 'Alternative Metal'(502) 'Metalcore'(235) 'Heavy Metal'(232) 'Industrial Metal'(211) 'Nu Metal'(148) 'Alt metal Rock'(68) 'Rap Metal'(48) 'Progressive Metal'(46)
+  ! протечка: contains 'hardcore' ловит также 'Post-Hardcore'(134) 'Hardcore Hip Hop'(121) 'Melodic Hardcore'(58) 'Post-Hardcore.COM'(4) 'Hardcore Punk'(4) 'Digital Hardcore'(1)
+  ! протечка: contains 'metalcore' ловит также 'Melodic Metalcore'(42) 'Progressive Metalcore'(35) 'Metalcore Rock'(24) 'metalcoregenre'(3)
+
+[1favorite.nsp] ❤️Нравится — жанровых правил нет (поведенческий), пропуск
+
+[1last.nsp] 🕖Последнее добавленное — жанровых правил нет (поведенческий), пропуск
+
+[1quit.nsp] Спокойный (Work & Drive)
+  правил: 8 | ловит жанров: 8 | ~треков: 1998  (с двойным счётом мультижанров)
+  ! мертво: contains 'retrowave' — ни одного жанра не ловит
+  ! мертво: contains 'synthrock' — ни одного жанра не ловит
+  ! мертво: contains 'Танцевальная' — ни одного жанра не ловит
+  ! протечка: contains 'electronic' ловит также 'Electronic Rock'(105) 'Electronica'(89) 'electronics'(71) 'Electronicore'(3)
+  ! мертво: contains 'dreamwave' — ни одного жанра не ловит
+
+[1sad.nsp] Грустная (Sad & Ambient)
+  правил: 8 | ловит жанров: 4 | ~треков: 96  (с двойным счётом мультижанров)
+  ! мертво: contains 'sadcore' — ни одного жанра не ловит
+  ! мертво: contains 'slowcore' — ни одного жанра не ловит
+  ! мертво: contains 'dark ambient' — ни одного жанра не ловит
+  ! мертво: contains 'ethereal' — ни одного жанра не ловит
+
+[1travel.nsp] Для путешествий
+  правил: 5 | ловит жанров: 95 | ~треков: 9428  (с двойным счётом мультижанров)
+  ! мертво: contains 'Танцевальная' — ни одного жанра не ловит
+  ! протечка: contains 'pop' ловит также 'Pop Rock'(353) 'Alternative Pop'(250) 'Indie Pop'(249) 'Pop Rap'(248) 'Synth-Pop'(210) 'Electropop'(190) 'Pop Punk'(159) 'Art Pop'(131)
+  ! протечка: contains 'rock' ловит также 'Alternative Rock'(975) 'Hard Rock'(405) 'Pop Rock'(353) 'Indie Rock'(330) 'Punk Rock'(156) 'Rap Rock'(131) 'Electronic Rock'(105) 'Psychedelic Rock'(88)
+  ! протечка: contains 'indie' ловит также 'Indie Rock'(330) 'Indie Pop'(249) 'Alternative & Indie'(212) 'Indietronica'(133) 'Indie Folk'(37) 'Indie Surf'(24) 'Alternative and indie'(10) 'local-indie'(5)
+  ! протечка: contains 'alternative' ловит также 'Alternative Rock'(975) 'Alternative Metal'(502) 'Alternative Pop'(250) 'Alternative & Indie'(212) 'Alternative Dance'(118) 'Alternative Hip Hop'(68) 'Alternative-Rock'(38) 'Alternative Punk'(28)
+
+[2homedeal.nsp] 🧹 Cleaning Mode (Indie & Pop-Rock)
+  правил: 8 | ловит жанров: 13 | ~треков: 3755  (с двойным счётом мультижанров)
+  ! протечка: contains 'britpop' ловит также 'Post-Britpop'(12)
+  ! протечка: contains 'electronic' ловит также 'Electronic Rock'(105) 'Electronica'(89) 'electronics'(71) 'Electronicore'(3)
+
+[2jog.nsp] 🏃‍♂️ Fat Burn (Phonk & Bass)
+  правил: 8 | ловит жанров: 10 | ~треков: 438  (с двойным счётом мультижанров)
+  ! протечка: contains 'phonk' ловит также 'phonkgenre'(20) 'Drift Phonk'(18)
+  ! мертво: contains 'bass house' — ни одного жанра не ловит
+  ! протечка: contains 'metalcore' ловит также 'Melodic Metalcore'(42) 'Progressive Metalcore'(35) 'Metalcore Rock'(24) 'metalcoregenre'(3)
+  ! мертво: contains 'hard trap' — ни одного жанра не ловит
+  ! мертво: contains 'dubstep' — ни одного жанра не ловит
+  ! протечка: contains 'drum and bass' ловит также 'Dancefloor Drum And Bass'(1)
+  ! мертво: contains 'drum & bass' — ни одного жанра не ловит
+  ! мертво: contains 'hardstyle' — ни одного жанра не ловит
+
+[2morning.nsp] ☕ Vinyl Morning (Jazz & Lo-Fi)
+  правил: 8 | ловит жанров: 16 | ~треков: 278  (с двойным счётом мультижанров)
+  ! протечка: contains 'lo-fi' ловит также 'Lo-Fi Hip Hop'(1)
+  ! протечка: contains 'jazz' ловит также 'Vocal Jazz'(26) 'Jazz Rap'(17) 'Pop | Jazz'(13) 'Jazz Pop'(2) 'Contemporary Jazz'(1)
+  ! мертво: contains 'bossa nova' — ни одного жанра не ловит
+  ! мертво: contains 'chillhop' — ни одного жанра не ловит
+  ! протечка: contains 'acoustic' ловит также 'Acoustic Rock'(11)
+  ! протечка: contains 'piano' ловит также 'Piano Rock'(45)
+  ! протечка: contains 'classical' ловит также 'Indian Classical'(19) 'Hindustani Classical'(19)
+  ! протечка: contains 'instrumental' ловит также 'Instrumental Hip Hop'(1)
+
+[2night.nsp] 🌃 Cyberpunk Streets (Dark Drive)
+  правил: 8 | ловит жанров: 9 | ~треков: 1083  (с двойным счётом мультижанров)
+  ! протечка: contains 'industrial' ловит также 'Industrial Metal'(211) 'Industrial Rock'(46) 'Electro-Industrial'(28) 'Post-Industrial'(2)
+  ! мертво: contains 'darkwave' — ни одного жанра не ловит
+  ! мертво: contains 'retrowave' — ни одного жанра не ловит
+  ! мертво: contains 'dark electro' — ни одного жанра не ловит
+
+[meditation.nsp] Для медитации
+  правил: 8 | ловит жанров: 9 | ~треков: 172  (с двойным счётом мультижанров)
+  ! мертво: contains 'meditation' — ни одного жанра не ловит
+  ! протечка: contains 'instrumental' ловит также 'Instrumental Hip Hop'(1)
+  ! протечка: contains 'classical' ловит также 'Indian Classical'(19) 'Hindustani Classical'(19)
+  ! протечка: contains 'piano' ловит также 'Piano Rock'(45)
+  ! мертво: contains 'new age' — ни одного жанра не ловит
+  ! протечка: contains 'minimal' ловит также 'Minimal Synth'(15)
+
+[rand.nsp] 🎵 Случайный сюрприз — жанровых правил нет (поведенческий), пропуск
+
+--- НЕ ПОКРЫТО НИ ОДНИМ ПЛЕЙЛИСТОМ: 111 жанров, 4006 треков ---
+     514  'Hip Hop'
+     178  'punk'
+     172  'R&B'
+     148  'Neo-Psychedelia'
+     132  'Soul'
+     127  'Big Beat'
+     125  'Electro'
+     121  'house'
+     118  'Downtempo'
+      85  'Trip Hop'
+      82  'Disco'
+      82  'Post-Punk Revival'
+      78  'Electro House'
+      75  'Breakbeat'
+      74  'Folk'
+      73  'Deathcore'
+      72  'Progressive House'
+      67  'Contemporary R&B'
+      64  'Techno'
+      62  'Djent'
+      61  'Dark Wave'
+      50  'Dance'
+      49  'Ska Punk'
+      48  'New Wave'
+      46  'Trance'
+      46  'Conscious Hip Hop'
+      44  'Psychedelic'
+      44  'Singer-Songwriter'
+      40  'Skate Punk'
+      38  'Blues'

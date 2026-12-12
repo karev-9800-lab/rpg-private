@@ -1,0 +1,33 @@
+[GENERAL]
+homepage = Authors
+config_tab_num = 9
+imp_preflang = ru
+pref_maglang = ru
+date_lang = en_GB.UTF-8
+ebook_dir = /books
+download_dir = /downloads
+
+[LOGGING]
+logdir = /config/log
+
+[TELEMETRY]
+server_id = d9a463ab9d3c424e90b10a14406d511b
+
+[GIT]
+git_updated = 1777569422
+install_type = source DOCKER
+current_version = 322dba1e
+latest_version = 322dba1ebc323274fb4a2a615597dad71d7856af
+
+[BOK]
+bok_search_lang = russian
+
+[POSTPROCESS]
+audiobook_dest_folder = $Author/$Title
+
+[PROWL]
+prowl_priority = -2
+
+[API]
+book_api = GoodReads
+

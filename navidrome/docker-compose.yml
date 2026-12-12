@@ -1,0 +1,95 @@
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    user: 1000:1000 # should be owner of volumes
+    ports:
+      - "4533:4533"
+    restart: unless-stopped
+    volumes:
+      - "./data:/data"
+      - "/home/karev/docker/nc/data/prrt/files/archive/Музыка/:/music:ro"
+    environment:
+      - ND_MUSICFOLDER=/music
+      - ND_PLAYLISTSPATH=/music/playlists   # Замените на ваш путь
+      - ND_BASEURL=/navi
+    networks:
+      - media-network
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # qBittorrent (торрент-клиент)
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # Веб-интерфейс
+      - "6881:6881"   # Входящие соединения
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Moscow
+      - WEBUI_PORT=8080
+    volumes:
+      - "./qbit-config:/config"
+      - "/home/karev/docker/nc/data/prrt/files/archive/Музыка/torrents:/downloads"      # Папка для загрузок (исправлена опечатка с кавычкой)
+    networks:
+      - media-network
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # Prowlarr (управление торрент-трекерами)
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    restart: unless-stopped
+    ports:
+      - "9696:9696"
+    environment:
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Moscow
+    volumes:
+      - "./prowlarr_config:/config"
+    networks:
+      - media-network
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # Lidarr (менеджер музыки)
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  lidarr:
+    image: ghcr.io/hotio/lidarr:pr-plugins
+    container_name: lidarr
+    restart: unless-stopped
+    ports:
+      - "8686:8686"
+    environment:
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Moscow
+      - DOCKER_MODS=linuxserver/mods:lidarr-ffmpeg
+    volumes:
+      - "./lidarr_config:/config"
+      - "/home/karev/docker/nc/data/prrt/files/archive/Музыка/torrents:/downloads"      # Откуда берем скачанное (исправлена опечатка)
+      - "/home/karev/docker/nc/data/prrt/files/archive/Музыка/:/music"
+    networks:
+      - media-network
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  # FlareSolverr (обход Cloudflare для Prowlarr)
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    restart: unless-stopped
+    environment:
+      - LOG_LEVEL=info
+      - TZ=Europe/Moscow
+    ports:
+      - "127.0.0.1:8191:8191" # Привязываем к localhost для безопасности
+    networks:
+      - media-network
+
+networks:
+  media-network:
+    external: true

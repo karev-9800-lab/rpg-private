@@ -1,0 +1,48 @@
+{"timestamp":"2026-05-02 12:14:48.026","source":"Server.js:220","message":"=== Starting Server ===","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.030","source":"Server.js:143","message":"[Server] Init v2.34.0","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.032","source":"Server.js:144","message":"[Server] Node.js Version: v20.20.2","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.034","source":"Server.js:145","message":"[Server] Platform: linux","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.037","source":"Server.js:146","message":"[Server] Arch: arm64","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.093","source":"Database.js:217","message":"[Database] Initializing db at \"/config/absdatabase.sqlite\"","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.348","source":"Database.js:292","message":"[Database] Loading extension /usr/local/lib/nusqlite3/libnusqlite3.so","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.358","source":"Database.js:300","message":"[Database] Successfully loaded extension /usr/local/lib/nusqlite3/libnusqlite3.so","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.361","source":"Database.js:269","message":"[Database] Db supports unaccent and unicode foldings","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.365","source":"Database.js:273","message":"[Database] Db connection was successful","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:48.430","source":"MigrationManager.js:82","message":"[MigrationManager] Database is already up to date.","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:49.580","source":"Database.js:201","message":"[Database] Db initialized with models: user, session, apiKey, library, libraryFolder, book, podcast, podcastEpisode, libraryItem, mediaProgress, series, bookSeries, author, bookAuthor, collection, collectionBook, playlist, playlistMediaItem, device, playbackSession, feed, feedEpisode, setting, customMetadataProvider, mediaItemShare","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:49.858","source":"Database.js:207","message":"[Database] running ANALYZE","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:49.888","source":"Database.js:209","message":"[Database] ANALYZE completed","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:49.900","source":"LogManager.js:71","message":"[LogManager] Init current daily log filename: 2026-05-02.txt","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:49.954","source":"BackupManager.js:327","message":"[BackupManager] 0 Backups Found","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:49.956","source":"BackupManager.js:77","message":"[BackupManager] Auto Backups are disabled","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:14:50.132","source":"Server.js:423","message":"Listening on port :80","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 12:59:55.718","source":"Server.js:432","message":"[Server] Initializing new server","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:00:01.802","source":"LocalAuthStrategy.js:88","message":"[LocalAuth] User \"root\" logged in from ip ::ffff:192.168.36.180","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:00:02.224","source":"SocketAuthority.js:176","message":"[SocketAuthority] Socket Connected to /audiobookshelf/socket.io j67-XdwgZCPXClMbAAAB","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:09:12.394","source":"ApiKeyController.js:96","message":"[ApiKeyController] Created API key \"prowlarr\"","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:17:49.067","source":"Watcher.js:58","message":"[Watcher] Initializing watcher for \"Как не страдать в найме и успевать жить\".","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:17:49.098","source":"Watcher.js:89","message":"[Watcher] \"Как не страдать в найме и успевать жить\" Ready","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:17:55.164","source":"LibraryScanner.js:65","message":"[LibraryScanner] Library metadata precedence changed since last scan. From [Unset] to [folderStructure,audioMetatags,nfoFile,txtFiles,opfFile,absMetadata]","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:17:55.168","source":"LibraryScanner.js:86","message":"[LibraryScanner] Starting (forced) library scan c43ebf76-d7d6-4d0b-bcba-87714a7d440a for Как не страдать в найме и успевать жить","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:17:55.179","source":"LibraryScanner.js:315","message":"Root path has no media folders: /audiobooks","levelName":"ERROR","level":4}
+{"timestamp":"2026-05-02 13:17:55.185","source":"LibraryScanner.js:92","message":"[LibraryScanner] Library scan \"c43ebf76-d7d6-4d0b-bcba-87714a7d440a\" completed in 0:00 | 0 Added | 0 Updated | 0 Missing","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:17:55.210","source":"LibraryScan.js:139","message":"[LibraryScan] Scan log saved \"/metadata/logs/scans/2026-05-02_c43ebf76-d7d6-4d0b-bcba-87714a7d440a.txt\"","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:17:55.212","source":"LibraryController.js:1273","message":"[LibraryController] Scan complete","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:18:28.936","source":"LibraryScanner.js:86","message":"[LibraryScanner] Starting library scan 83f41fe7-245a-4295-8161-67ff2fa45f04 for Как не страдать в найме и успевать жить","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:18:28.944","source":"LibraryScanner.js:315","message":"Root path has no media folders: /audiobooks","levelName":"ERROR","level":4}
+{"timestamp":"2026-05-02 13:18:28.954","source":"LibraryScanner.js:92","message":"[LibraryScanner] Library scan \"83f41fe7-245a-4295-8161-67ff2fa45f04\" completed in 0:00 | 0 Added | 0 Updated | 0 Missing","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:18:29.023","source":"LibraryScan.js:139","message":"[LibraryScan] Scan log saved \"/metadata/logs/scans/2026-05-02_83f41fe7-245a-4295-8161-67ff2fa45f04.txt\"","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:18:29.024","source":"LibraryController.js:1273","message":"[LibraryController] Scan complete","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:18:37.335","source":"Scanner.js:498","message":"[Scanner] matchLibraryItems: Starting library match scan d2d361da-09e7-40b5-9110-cb6a54da6843 for Как не страдать в найме и успевать жить","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:18:37.357","source":"Scanner.js:519","message":"[Scanner] matchLibraryItems: Library has no items 3992afea-4a29-4d6f-a209-06fc33c9d8a6","levelName":"ERROR","level":4}
+{"timestamp":"2026-05-02 13:22:14.382","source":"LibraryScanner.js:86","message":"[LibraryScanner] Starting library scan 22716ab2-6bcd-4a1a-8b8e-3c1764459535 for Как не страдать в найме и успевать жить","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:22:14.390","source":"LibraryScanner.js:315","message":"Root path has no media folders: /audiobooks","levelName":"ERROR","level":4}
+{"timestamp":"2026-05-02 13:22:14.403","source":"LibraryScanner.js:92","message":"[LibraryScanner] Library scan \"22716ab2-6bcd-4a1a-8b8e-3c1764459535\" completed in 0:00 | 0 Added | 0 Updated | 0 Missing","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:22:14.440","source":"LibraryScan.js:139","message":"[LibraryScan] Scan log saved \"/metadata/logs/scans/2026-05-02_22716ab2-6bcd-4a1a-8b8e-3c1764459535.txt\"","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:22:14.443","source":"LibraryController.js:1273","message":"[LibraryController] Scan complete","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:29:29.468","source":"LibraryScanner.js:86","message":"[LibraryScanner] Starting library scan 783f3cbf-1cbb-4a91-9f89-2f8cd78527d9 for Аудиокниги","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:29:29.471","source":"LibraryScanner.js:315","message":"Root path has no media folders: /audiobooks","levelName":"ERROR","level":4}
+{"timestamp":"2026-05-02 13:29:29.478","source":"LibraryScanner.js:92","message":"[LibraryScanner] Library scan \"783f3cbf-1cbb-4a91-9f89-2f8cd78527d9\" completed in 0:00 | 0 Added | 0 Updated | 0 Missing","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:29:29.500","source":"LibraryScan.js:139","message":"[LibraryScan] Scan log saved \"/metadata/logs/scans/2026-05-02_783f3cbf-1cbb-4a91-9f89-2f8cd78527d9.txt\"","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 13:29:29.502","source":"LibraryController.js:1273","message":"[LibraryController] Scan complete","levelName":"INFO","level":2}
+{"timestamp":"2026-05-02 14:42:23.507","source":"SocketAuthority.js:207","message":"[SocketAuthority] Socket j67-XdwgZCPXClMbAAAB disconnected from client \"root\" after 6141283ms (Reason: transport close)","levelName":"INFO","level":2}
