@@ -284,6 +284,10 @@ class ExAppService {
 				}
 			}
 			$appInfo = json_decode(json_encode((array)$xmlAppInfo), true);
+			if (is_array($appInfo['name'] ?? null)) {
+				$defaultNames = $xmlAppInfo->xpath('name[not(@lang) or @lang="en"]');
+				$appInfo['name'] = (string)($defaultNames[0] ?? $xmlAppInfo->name);
+			}
 			if (isset($appInfo['external-app']['routes']['route'])) {
 				if (isset($appInfo['external-app']['routes']['route'][0])) {
 					$appInfo['external-app']['routes'] = $appInfo['external-app']['routes']['route'];
@@ -409,6 +413,13 @@ class ExAppService {
 		} catch (Exception) {
 			return [];
 		}
+	}
+
+	/**
+	 * Drop the cached list of ExApps, which also holds the settings of their deploy daemons
+	 */
+	public function resetExAppsCache(): void {
+		$this->cache?->remove('/ex_apps');
 	}
 
 	public function registerExAppRoutes(ExApp $exApp, array $routes): ?ExApp {

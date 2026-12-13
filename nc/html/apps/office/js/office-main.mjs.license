@@ -74,19 +74,19 @@ This file is generated from multiple sources. Included packages:
 	- version: 9.8.0
 	- license: AGPL-3.0-or-later
 - @vitejs/plugin-vue
-	- version: 6.0.7
+	- version: 6.0.10
 	- license: MIT
 - @vue/reactivity
-	- version: 3.5.41
+	- version: 3.5.45
 	- license: MIT
 - @vue/runtime-core
-	- version: 3.5.41
+	- version: 3.5.45
 	- license: MIT
 - @vue/runtime-dom
-	- version: 3.5.41
+	- version: 3.5.45
 	- license: MIT
 - @vue/shared
-	- version: 3.5.41
+	- version: 3.5.45
 	- license: MIT
 - @vueuse/core
 	- version: 14.3.0
@@ -122,7 +122,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 6.4.0
 	- license: MIT
 - vite
-	- version: 7.3.6
+	- version: 7.3.8
 	- license: MIT
 - vite-plugin-node-polyfills
 	- version: 0.28.0

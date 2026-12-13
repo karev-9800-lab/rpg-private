@@ -23,7 +23,7 @@ use OCP\Share\IShare;
 use Override;
 use Psr\Log\LoggerInterface;
 
-class FileContext implements IContext {
+class FileContext implements ILockingContext {
 	/** Content written by save(), so updating the document afterwards does not read the file again */
 	private ?string $savedContent = null;
 
@@ -89,8 +89,8 @@ class FileContext implements IContext {
 			$this->logger->warning('No permission to access this file', ['exception' => $e]);
 			throw new NotFoundException($this->l10n->t('File not found'), $e->getCode(), $e);
 		}
-		// Block using text for disabled download internal shares
-		if ($this->fileService->isDownloadDisabled($file)) {
+		// Block using text when the share does not allow viewing the content
+		if (!$this->fileService->canSeeContent($file)) {
 			throw new NotPermittedException(
 				$this->l10n->t('This file cannot be displayed as download is disabled by the share')
 			);
@@ -110,14 +110,19 @@ class FileContext implements IContext {
 	#[Override]
 	public function prepareSession(): SessionInfo {
 		return new SessionInfo(
-			readOnly: $this->isReadOnly() || !$this->lock(),
+			readOnly: $this->isReadOnly(),
 			canAttachFiles: $this->getOwner() !== null,
-			lock: $this->getLockInfo(),
+			lock: $this->getLock(),
 		);
 	}
 
 	public function isReadOnly(): bool {
 		return $this->fileService->isReadOnly($this->getFile(), $this->auth);
+	}
+
+	#[Override]
+	public function lockForEditing(): bool {
+		return $this->lock();
 	}
 
 	/**
@@ -164,7 +169,8 @@ class FileContext implements IContext {
 		return hash('crc32', $content);
 	}
 
-	private function getLockInfo(): ?ILock {
+	#[Override]
+	public function getLock(): ?ILock {
 		return $this->lockService->getLockByOthers($this->getFile());
 	}
 

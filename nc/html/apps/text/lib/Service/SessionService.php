@@ -24,6 +24,12 @@ use OCP\Security\ISecureRandom;
 
 class SessionService {
 	public const int SESSION_VALID_TIME = 5 * 60;
+	/**
+	 * Sessions keep the file locked while they had contact within this time.
+	 * Open editors update their last contact at least every 90 seconds:
+	 * it is written at most every 30 seconds and browsers poll hidden tabs about once a minute.
+	 */
+	public const int LOCK_VALID_TIME = 2 * 60;
 	private readonly ICache $cache;
 
 	/** @var ?Session cache current session in the request */
@@ -92,10 +98,6 @@ class SessionService {
 		}, $sessions);
 	}
 
-	public function countAllSessions(string $documentId): int {
-		return $this->sessionMapper->countAll($documentId);
-	}
-
 	public function getActiveSessions(string $documentId): array {
 		$sessions = $this->sessionMapper->findAllActive($documentId);
 		return array_map(function (Session $session) {
@@ -106,6 +108,15 @@ class SessionService {
 			}
 			return $result;
 		}, $sessions);
+	}
+
+	/**
+	 * Whether a session of the document had contact recently enough to keep its file locked
+	 *
+	 * @param ?string $exceptUserId ignore the sessions of this user, guest sessions always count
+	 */
+	public function hasRecentlyActiveSessions(string $documentId, ?string $exceptUserId = null): bool {
+		return $this->sessionMapper->hasContactSince($documentId, $this->timeFactory->now()->getTimestamp() - self::LOCK_VALID_TIME, $exceptUserId);
 	}
 
 	public function getNameForSession(Session $session): ?string {
@@ -120,6 +131,15 @@ class SessionService {
 	/** @return Session[] */
 	public function findAllInactive(): array {
 		return $this->sessionMapper->findAllInactive();
+	}
+
+	/**
+	 * Get the documents with session contact since the given timestamp
+	 *
+	 * @return list<string>
+	 */
+	public function getDocumentIdsWithContactSince(int $since): array {
+		return $this->sessionMapper->findDocumentIdsWithContactSince($since);
 	}
 
 	public function removeInactiveSessionsWithoutSteps(?string $documentId = null): int {

@@ -12,6 +12,7 @@ services:
       - trading_network
       - tasks_rpg_network
       - media-network
+      - gitlab_net_shared
     environment:
       - OLLAMA_SPEED=3000  # скорость в кбит/с (по умолчанию 500)
       - OLLAMA_HOST=0.0.0.0
@@ -62,4 +63,6 @@ networks:
   tasks_rpg_network:
     external: true
   media-network:
+    external: true
+  gitlab_net_shared:
     external: true

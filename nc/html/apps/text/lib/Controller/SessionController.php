@@ -9,7 +9,6 @@ declare(strict_types=1);
 namespace OCA\Text\Controller;
 
 use OCA\Text\Context\ContextManager;
-use OCA\Text\Exception\InvalidSessionException;
 use OCA\Text\Middleware\Attribute\RequireDocumentBaseVersionEtag;
 use OCA\Text\Middleware\Attribute\RequireDocumentSession;
 use OCA\Text\Service\ApiService;
@@ -79,7 +78,8 @@ class SessionController extends ApiController implements ISessionAwareController
 		// So we cannot rely on RequireDocumentSession to retrieve the user.
 		$user = $this->userSession->getUser() ?? $this->getSessionUser($documentId, $sessionId, $sessionToken);
 		if ($user === null) {
-			throw new InvalidSessionException();
+			// Keep a remaining session, the cleanup job releases the lock once it is inactive
+			return new DataResponse([]);
 		}
 		return $this->apiService->close($documentId, $sessionId, $sessionToken, $user);
 	}
@@ -114,10 +114,10 @@ class SessionController extends ApiController implements ISessionAwareController
 	#[PublicPage]
 	#[RequireDocumentBaseVersionEtag]
 	#[RequireDocumentSession]
-	public function save(int $version, string $autosaveContent, string $documentState, bool $force = false, bool $manualSave = false): DataResponse {
+	public function save(int $version, string $autosaveContent, string $documentState, bool $force = false, bool $manualSave = false, bool $close = false): DataResponse {
 		try {
 			$this->loginSessionUser();
-			return $this->apiService->save($this->getDocument(), $this->getUser(), $version, $autosaveContent, $documentState, $force, $manualSave);
+			return $this->apiService->save($this->getDocument(), $this->getUser(), $version, $autosaveContent, $documentState, $force, $manualSave, $close ? $this->getSession() : null);
 		} finally {
 			$this->restoreSessionUser();
 		}
@@ -153,14 +153,14 @@ class SessionController extends ApiController implements ISessionAwareController
 			if ($user !== null) {
 				$this->restoreUser = true;
 				$this->userToRestore = $this->userSession->getUser();
-				$this->userSession->setUser($user);
+				$this->userSession->setVolatileActiveUser($user);
 			}
 		}
 	}
 
 	private function restoreSessionUser(): void {
 		if ($this->restoreUser) {
-			$this->userSession->setUser($this->userToRestore);
+			$this->userSession->setVolatileActiveUser($this->userToRestore);
 		}
 	}
 

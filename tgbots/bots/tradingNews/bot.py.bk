@@ -1,0 +1,785 @@
+import asyncio
+import aiohttp
+import feedparser
+import logging
+from datetime import datetime, timedelta
+from typing import Dict, List, Optional
+import sqlite3
+from telegram import Bot
+from telegram.error import TelegramError
+import os
+from dotenv import load_dotenv
+import re
+from dateutil import parser
+import time
+import gc
+
+# Загружаем переменные окружения
+load_dotenv()
+
+# Настройка логирования
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+# Пробуем импортировать transformers
+try:
+    from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+    TRANSFORMERS_AVAILABLE = True
+except ImportError:
+    TRANSFORMERS_AVAILABLE = False
+    logger.warning("⚠️ Transformers не установлен. Установите: pip install transformers")
+
+
+class LocalSummarizer:
+    """Локальный суммаризатор новостей на русскоязычной модели"""
+    
+    def __init__(self):
+        # Используем русскоязычную модель для суммаризации
+        self.model_name = "IlyaGusev/mbart_ru_sum_gazeta"
+        self.tokenizer = None
+        self.model = None
+        self.is_loaded = False
+        self.load_error = None
+        
+        if not TRANSFORMERS_AVAILABLE:
+            self.load_error = "Transformers не установлен"
+            return
+        
+        self._load_model()
+    
+    def _load_model(self):
+        """Загрузка русскоязычной модели"""
+        try:
+            logger.info(f"📥 Загрузка русскоязычной модели {self.model_name}...")
+            logger.info("⏱ Модель весит ~1.5GB, загрузка может занять 3-5 минут")
+            
+            self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+            self.model = AutoModelForSeq2SeqLM.from_pretrained(
+                self.model_name,
+                low_cpu_mem_usage=True,
+                torch_dtype="auto"
+            )
+            
+            self.is_loaded = True
+            logger.info("✅ Русскоязычная модель успешно загружена!")
+            gc.collect()
+            
+        except Exception as e:
+            self.load_error = str(e)
+            logger.error(f"❌ Ошибка загрузки модели: {e}")
+            logger.warning("⚠️ Бот будет работать без AI суммаризации")
+    
+    async def summarize_news_batch(self, news_items: List[Dict], topic: str, hours: int = 12) -> Dict:
+        """Анализ пакета новостей и создание саммари"""
+        if not news_items:
+            return self._empty_analysis(topic)
+        
+        if not self.is_loaded:
+            return self._basic_analysis(news_items, topic)
+        
+        try:
+            # Формируем текст для суммаризации
+            combined_text = self._prepare_news_text(news_items)
+            
+            # Создаем саммари на русском
+            summary = await self._create_summary(combined_text)
+            
+            # Анализ тональности
+            sentiment, sentiment_score = self._analyze_sentiment(news_items)
+            
+            # Генерируем торговый сигнал
+            signal = self._generate_signal(sentiment, sentiment_score, len(news_items))
+            
+            return {
+                'topic': topic,
+                'summary': summary,
+                'sentiment': sentiment,
+                'sentiment_score': sentiment_score,
+                'news_count': len(news_items),
+                'signal': signal,
+                'success': True,
+                'mode': 'ai',
+                'hours': hours
+            }
+            
+        except Exception as e:
+            logger.error(f"Ошибка AI анализа: {e}")
+            return self._basic_analysis(news_items, topic)
+    
+    def _prepare_news_text(self, news_items: List[Dict]) -> str:
+        """Подготовка текста для суммаризации"""
+        texts = []
+        for item in news_items[:20]:
+            title = item.get('title', '')
+            summary = re.sub(r'<[^>]+>', '', item.get('summary', ''))
+            if len(summary) > 300:
+                summary = summary[:300] + "..."
+            texts.append(f"{title}. {summary}")
+        
+        combined = " ".join(texts)
+        if len(combined) > 3000:
+            combined = combined[:3000]
+        
+        return combined
+    
+    async def _create_summary(self, text: str) -> str:
+        """Создание саммари через русскоязычную модель"""
+        try:
+            loop = asyncio.get_event_loop()
+            summary = await loop.run_in_executor(
+                None,
+                self._summarize_sync,
+                text
+            )
+            if not summary or len(summary) < 20:
+                return self._fallback_summary(text)
+            return summary
+        except Exception as e:
+            logger.error(f"Ошибка создания саммари: {e}")
+            return self._fallback_summary(text)
+    
+    def _summarize_sync(self, text: str) -> str:
+        """Синхронная версия суммаризации"""
+        try:
+            inputs = self.tokenizer(
+                text,
+                return_tensors="pt",
+                max_length=1024,
+                truncation=True
+            )
+            
+            summary_ids = self.model.generate(
+                inputs["input_ids"],
+                max_length=200,
+                min_length=50,
+                length_penalty=2.0,
+                num_beams=4,
+                early_stopping=True,
+                temperature=0.7,
+                no_repeat_ngram_size=3
+            )
+            
+            summary = self.tokenizer.decode(
+                summary_ids[0],
+                skip_special_tokens=True,
+                clean_up_tokenization_spaces=True
+            )
+            
+            summary = re.sub(r'<[^>]+>', '', summary)
+            summary = re.sub(r'\s+', ' ', summary).strip()
+            
+            return summary if summary else text[:200] + "..."
+            
+        except Exception as e:
+            logger.error(f"Ошибка в _summarize_sync: {e}")
+            return text[:200] + "..." if len(text) > 200 else text
+    
+    def _fallback_summary(self, text: str) -> str:
+        """Запасной вариант - обрезаем текст"""
+        clean_text = re.sub(r'<[^>]+>', '', text)
+        clean_text = re.sub(r'\s+', ' ', clean_text).strip()
+        
+        sentences = re.split(r'[.!?]', clean_text)
+        if len(sentences) > 4:
+            summary = '. '.join(sentences[:4]) + '.'
+        else:
+            summary = clean_text[:350]
+        
+        return summary if len(summary) > 20 else "Не удалось создать саммари"
+    
+    def _analyze_sentiment(self, news_items: List[Dict]) -> tuple:
+        """Анализ тональности на русском языке"""
+        positive_words = [
+            'рост', 'увеличился', 'вырос', 'прибыль', 'успех', 'рекорд',
+            'позитивный', 'хороший', 'выше', 'подъем', 'восстановление',
+            'оптимизм', 'прорыв', 'достижение', 'улучшение', 'инвестиции'
+        ]
+        
+        negative_words = [
+            'падение', 'снизился', 'упал', 'убыток', 'кризис', 'негативный',
+            'плохой', 'ниже', 'обвал', 'потеря', 'санкции', 'риск',
+            'проблема', 'ухудшение', 'спад', 'дефицит'
+        ]
+        
+        score = 0
+        total_text = " ".join([
+            item.get('title', '').lower() 
+            for item in news_items
+        ])
+        
+        for word in positive_words:
+            if word in total_text:
+                score += 1
+        
+        for word in negative_words:
+            if word in total_text:
+                score -= 1
+        
+        if score > 2:
+            sentiment = 'positive'
+            sentiment_score = min(score / 10, 1.0)
+        elif score < -2:
+            sentiment = 'negative'
+            sentiment_score = min(abs(score) / 10, 1.0)
+        else:
+            sentiment = 'neutral'
+            sentiment_score = 0.5
+        
+        return sentiment, sentiment_score
+    
+    def _generate_signal(self, sentiment: str, score: float, news_count: int) -> Dict:
+        """Генерация торгового сигнала"""
+        if sentiment == 'positive':
+            action = 'LONG'
+            action_ru = 'ПОКУПКА (LONG)'
+            emoji = '🟢'
+            confidence = min(50 + int(score * 30) + min(news_count, 20), 85)
+            reasoning = f"Позитивный сентимент на основе анализа {news_count} новостей за последние 12 часов"
+        elif sentiment == 'negative':
+            action = 'SHORT'
+            action_ru = 'ПРОДАЖА (SHORT)'
+            emoji = '🔴'
+            confidence = min(50 + int(score * 30) + min(news_count, 20), 85)
+            reasoning = f"Негативный сентимент на основе анализа {news_count} новостей за последние 12 часов"
+        else:
+            action = 'NEUTRAL'
+            action_ru = 'ОЖИДАНИЕ'
+            emoji = '⚪'
+            confidence = 30
+            reasoning = f"Нейтральный сентимент, нет явных торговых сигналов"
+        
+        return {
+            'action': action,
+            'action_ru': action_ru,
+            'emoji': emoji,
+            'confidence': confidence,
+            'reasoning': reasoning
+        }
+    
+    def _basic_analysis(self, news_items: List[Dict], topic: str) -> Dict:
+        """Базовый анализ без AI"""
+        sentiment, score = self._analyze_sentiment(news_items)
+        signal = self._generate_signal(sentiment, score, len(news_items))
+        
+        titles = [item.get('title', '') for item in news_items[:5]]
+        summary = f"📰 Найдено {len(news_items)} новостей за последние 12 часов\n\n"
+        summary += f"📌 *Основные заголовки:*\n"
+        for i, title in enumerate(titles[:5], 1):
+            summary += f"{i}. {title}\n"
+        
+        return {
+            'topic': topic,
+            'summary': summary,
+            'sentiment': sentiment,
+            'sentiment_score': score,
+            'news_count': len(news_items),
+            'signal': signal,
+            'success': True,
+            'mode': 'basic'
+        }
+    
+    def _empty_analysis(self, topic: str) -> Dict:
+        """Пустой анализ"""
+        return {
+            'topic': topic,
+            'summary': "📭 Новостей за последние 12 часов не найдено",
+            'sentiment': 'neutral',
+            'sentiment_score': 0,
+            'news_count': 0,
+            'signal': {
+                'action': 'NEUTRAL',
+                'action_ru': 'ОЖИДАНИЕ',
+                'emoji': '⚪',
+                'confidence': 0,
+                'reasoning': "Нет новостей для анализа"
+            },
+            'success': True,
+            'mode': 'empty'
+        }
+
+
+class TradingLevels:
+    """Расчет уровней входа, выхода и рисков"""
+    
+    def __init__(self):
+        self.prices = {
+            'нефть': {'current': 75.0, 'volatility': 0.02, 'name': 'Brent'},
+            'золото': {'current': 2150.0, 'volatility': 0.015, 'name': 'XAU/USD'},
+            'сбербанк': {'current': 280.0, 'volatility': 0.025, 'name': 'SBER'}
+        }
+    
+    def calculate_levels(self, topic: str, signal: Dict, sentiment_score: float) -> Dict:
+        """Расчет уровней"""
+        price_data = self.prices.get(topic, {'current': 100, 'volatility': 0.02})
+        current_price = price_data['current']
+        volatility = price_data['volatility']
+        
+        confidence_factor = signal.get('confidence', 50) / 100
+        adjusted_volatility = volatility * (1 + (1 - confidence_factor) * 0.5)
+        
+        if signal['action'] == 'LONG':
+            entry_price = current_price
+            stop_loss = current_price * (1 - adjusted_volatility * 1.5)
+            take_profit_1 = current_price * (1 + adjusted_volatility * 1.5)
+            take_profit_2 = current_price * (1 + adjusted_volatility * 2.5)
+            take_profit_3 = current_price * (1 + adjusted_volatility * 4)
+            
+            entry_levels = [
+                {'price': round(entry_price, 2), 'type': 'рыночная', 'priority': 'high'},
+                {'price': round(entry_price * (1 - adjusted_volatility), 2), 'type': 'откат 1%', 'priority': 'medium'},
+                {'price': round(entry_price * (1 - adjusted_volatility * 1.5), 2), 'type': 'глубокий откат', 'priority': 'low'}
+            ]
+            
+        elif signal['action'] == 'SHORT':
+            entry_price = current_price
+            stop_loss = current_price * (1 + adjusted_volatility * 1.5)
+            take_profit_1 = current_price * (1 - adjusted_volatility * 1.5)
+            take_profit_2 = current_price * (1 - adjusted_volatility * 2.5)
+            take_profit_3 = current_price * (1 - adjusted_volatility * 4)
+            
+            entry_levels = [
+                {'price': round(entry_price, 2), 'type': 'рыночная', 'priority': 'high'},
+                {'price': round(entry_price * (1 + adjusted_volatility), 2), 'type': 'откат 1%', 'priority': 'medium'},
+                {'price': round(entry_price * (1 + adjusted_volatility * 1.5), 2), 'type': 'глубокий откат', 'priority': 'low'}
+            ]
+        else:
+            return {
+                'action': 'NEUTRAL',
+                'entry_levels': [],
+                'stop_loss': current_price,
+                'take_profit': {},
+                'risk_reward': 0,
+                'position_size': "0% (ожидание)",
+                'risk_level': "⚪ НЕТ СИГНАЛА"
+            }
+        
+        if signal['action'] == 'LONG':
+            risk = entry_price - stop_loss
+            reward = take_profit_1 - entry_price
+        else:
+            risk = stop_loss - entry_price
+            reward = entry_price - take_profit_1
+        
+        risk_reward = round(reward / risk, 2) if risk > 0 else 0
+        
+        confidence = signal.get('confidence', 50)
+        if confidence >= 70 and risk_reward >= 2:
+            position_size = "2-3% депозита"
+            risk_level = "🟢 НИЗКИЙ (хорошее соотношение риск/прибыль)"
+        elif confidence >= 50:
+            position_size = "1-2% депозита"
+            risk_level = "🟡 СРЕДНИЙ"
+        else:
+            position_size = "0.5-1% депозита"
+            risk_level = "🔴 ВЫСОКИЙ (слабая уверенность)"
+        
+        return {
+            'action': signal['action'],
+            'entry_levels': entry_levels,
+            'current_price': current_price,
+            'stop_loss': round(stop_loss, 2),
+            'take_profit': {
+                'level_1': round(take_profit_1, 2),
+                'level_2': round(take_profit_2, 2),
+                'level_3': round(take_profit_3, 2)
+            },
+            'risk_reward': risk_reward,
+            'position_size': position_size,
+            'risk_level': risk_level
+        }
+
+
+class NewsBot:
+    def __init__(self, token: str, chat_id: str):
+        """Инициализация бота"""
+        self.bot = Bot(token=token)
+        self.chat_id = chat_id
+        
+        # Анализируем новости за последние 12 часов
+        self.history_hours = 12
+        
+        # Инициализация суммаризатора
+        logger.info("🤖 Инициализация русскоязычного AI суммаризатора...")
+        self.summarizer = LocalSummarizer()
+        
+        # Инициализация расчета уровней
+        self.trading_levels = TradingLevels()
+        
+        # Инициализация базы данных
+        self.init_database()
+        
+        # Настройка источников
+        self.news_sources = {
+            'нефть': [
+                'https://lenta.ru/rss/news/',
+                'https://www.rbc.ru/v8/ajax/rssnews/',
+                'https://www.interfax.ru/rss.asp'
+            ],
+            'золото': [
+                'https://lenta.ru/rss/news/',
+                'https://www.rbc.ru/v8/ajax/rssnews/',
+                'https://www.interfax.ru/rss.asp'
+            ],
+            'сбербанк': [
+                'https://lenta.ru/rss/news/',
+                'https://www.rbc.ru/v8/ajax/rssnews/',
+                'https://www.interfax.ru/rss.asp'
+            ]
+        }
+        
+        self.keywords = {
+            'нефть': ['нефть', 'нефти', 'brent', 'oil', 'wti', 'barrel'],
+            'золото': ['золото', 'золота', 'gold', 'xau'],
+            'сбербанк': ['сбербанк', 'сбер', 'sberbank', 'sber']
+        }
+        
+        self.tradeview_sources = {
+            'нефть': [
+                {'url': 'https://ru.tradingview.com/feed/?symbol=BRENT', 'name': 'TradingView Brent'},
+                {'url': 'https://ru.tradingview.com/feed/?symbol=WTI', 'name': 'TradingView WTI'}
+            ],
+            'золото': [
+                {'url': 'https://ru.tradingview.com/feed/?symbol=XAUUSD', 'name': 'TradingView Gold'}
+            ],
+            'сбербанк': [
+                {'url': 'https://ru.tradingview.com/feed/?symbol=SBER', 'name': 'TradingView Sberbank'}
+            ]
+        }
+        
+        status = "АКТИВНА (русскоязычная)" if self.summarizer.is_loaded else f"ОТКЛЮЧЕНА ({self.summarizer.load_error})"
+        logger.info(f"✅ Бот инициализирован. AI суммаризация: {status}")
+        logger.info(f"🌐 Используются источники: RSS и ru.tradingview.com")
+        logger.info(f"⏱ Анализ новостей за последние {self.history_hours} часов")
+        logger.info(f"🔄 Проверка новостей каждые 15 минут")
+    
+    def init_database(self):
+        """Инициализация базы данных"""
+        db_dir = os.path.expanduser('~/.trading_news')
+        os.makedirs(db_dir, exist_ok=True)
+        db_path = os.path.join(db_dir, 'news_bot.db')
+        
+        conn = sqlite3.connect(db_path)
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS analysis_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                timestamp TEXT,
+                date TEXT,
+                topic TEXT,
+                news_count INTEGER,
+                summary TEXT,
+                sentiment TEXT,
+                sentiment_score REAL,
+                signal TEXT,
+                confidence REAL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+        
+        conn.commit()
+        conn.close()
+        logger.info(f"✅ База данных: {db_path}")
+    
+    def parse_date(self, date_str: str) -> Optional[datetime]:
+        """Парсинг даты"""
+        if not date_str:
+            return None
+        try:
+            return parser.parse(date_str)
+        except:
+            return None
+    
+    def is_recent_news(self, published_date: Optional[datetime], hours: int = 12) -> bool:
+        """Проверка, что новость за последние N часов"""
+        if not published_date:
+            return False
+        
+        now = datetime.now()
+        if published_date.tzinfo:
+            published_naive = published_date.replace(tzinfo=None)
+        else:
+            published_naive = published_date
+        
+        age = now - published_naive
+        return age.total_seconds() <= hours * 3600
+    
+    def filter_news_by_topic(self, entry, topic: str) -> bool:
+        """Фильтрация по теме"""
+        text = f"{entry.get('title', '')} {entry.get('summary', '')}".lower()
+        keywords = self.keywords[topic]
+        return any(keyword in text for keyword in keywords)
+    
+    async def fetch_tradingview_news(self, session: aiohttp.ClientSession, url: str, name: str, topic: str, hours: int) -> List[Dict]:
+        """Получение новостей с TradingView"""
+        try:
+            async with session.get(url, timeout=10) as response:
+                if response.status == 200:
+                    text = await response.text()
+                    feed = feedparser.parse(text)
+                    
+                    news_items = []
+                    for entry in feed.entries[:50]:
+                        published_date = self.parse_date(entry.get('published', ''))
+                        if not self.is_recent_news(published_date, hours):
+                            continue
+                        
+                        if self.filter_news_by_topic(entry, topic):
+                            news_items.append({
+                                'title': entry.get('title', ''),
+                                'link': entry.get('link', ''),
+                                'published': entry.get('published', ''),
+                                'published_date': published_date,
+                                'summary': entry.get('summary', ''),
+                                'source': name
+                            })
+                    
+                    return news_items
+                return []
+        except Exception as e:
+            logger.error(f"Ошибка TradingView: {e}")
+            return []
+    
+    async def fetch_rss_feed(self, session: aiohttp.ClientSession, url: str, topic: str, hours: int) -> List[Dict]:
+        """Получение RSS ленты"""
+        try:
+            async with session.get(url, timeout=10) as response:
+                if response.status == 200:
+                    text = await response.text()
+                    feed = feedparser.parse(text)
+                    
+                    news_items = []
+                    for entry in feed.entries[:50]:
+                        published_date = self.parse_date(entry.get('published', ''))
+                        if not self.is_recent_news(published_date, hours):
+                            continue
+                        
+                        if self.filter_news_by_topic(entry, topic):
+                            news_items.append({
+                                'title': entry.get('title', ''),
+                                'link': entry.get('link', ''),
+                                'published': entry.get('published', ''),
+                                'published_date': published_date,
+                                'summary': entry.get('summary', ''),
+                                'source': 'RSS'
+                            })
+                    
+                    return news_items
+                return []
+        except Exception as e:
+            logger.error(f"Ошибка RSS {url}: {e}")
+            return []
+    
+    async def collect_recent_news(self, topic: str, hours: int = 12) -> List[Dict]:
+        """Сбор всех новостей за последние N часов"""
+        all_news = []
+        
+        async with aiohttp.ClientSession() as session:
+            for url in self.news_sources[topic]:
+                try:
+                    items = await self.fetch_rss_feed(session, url, topic, hours)
+                    all_news.extend(items)
+                except Exception as e:
+                    logger.error(f"Ошибка {url}: {e}")
+            
+            for tv in self.tradeview_sources[topic]:
+                try:
+                    items = await self.fetch_tradingview_news(session, tv['url'], tv['name'], topic, hours)
+                    all_news.extend(items)
+                except Exception as e:
+                    logger.error(f"Ошибка {tv['url']}: {e}")
+        
+        return all_news
+    
+    async def analyze_and_send_report(self):
+        """Анализ новостей за последние 12 часов и отправка отчета"""
+        current_time = datetime.now().strftime('%H:%M')
+        logger.info(f"📊 [{current_time}] Начинаю анализ новостей за последние {self.history_hours} часов...")
+        
+        for topic in ['нефть', 'золото', 'сбербанк']:
+            logger.info(f"🔍 Анализ по теме: {topic}")
+            
+            # Собираем новости за последние 12 часов
+            news_items = await self.collect_recent_news(topic, self.history_hours)
+            logger.info(f"📰 Найдено {len(news_items)} новостей по теме {topic} за последние {self.history_hours} часов")
+            
+            # AI анализ
+            analysis = await self.summarizer.summarize_news_batch(news_items, topic)
+            analysis['hours'] = self.history_hours
+            
+            # Расчет уровней
+            levels = self.trading_levels.calculate_levels(
+                topic, 
+                analysis['signal'], 
+                analysis.get('sentiment_score', 0)
+            )
+            
+            # Отправка отчета
+            await self.send_report(topic, analysis, levels)
+            
+            # Сохранение в базу
+            self.save_analysis(analysis)
+            
+            await asyncio.sleep(2)
+        
+        logger.info(f"✅ [{current_time}] Анализ завершен")
+    
+    async def send_report(self, topic: str, analysis: Dict, levels: Dict):
+        """Отправка отчета в Telegram"""
+        try:
+            signal = analysis['signal']
+            sentiment_emoji = '🟢' if analysis['sentiment'] == 'positive' else '🔴' if analysis['sentiment'] == 'negative' else '⚪'
+            
+            current_time = datetime.now().strftime('%d.%m.%Y %H:%M')
+            
+            msg = f"📊 *СВОДКА ЗА ПОСЛЕДНИЕ {analysis.get('hours', 12)} ЧАСОВ*\n"
+            msg += f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+            msg += f"🕐 {current_time} | {topic.upper()}\n\n"
+            
+            # Общая информация
+            msg += f"📰 *Новостей найдено:* {analysis['news_count']}\n"
+            msg += f"{sentiment_emoji} *Сентимент:* {analysis['sentiment'].upper()}\n"
+            if analysis.get('sentiment_score'):
+                msg += f"📊 *Сила сигнала:* {int(analysis['sentiment_score'] * 100)}%\n"
+            msg += f"🤖 *Режим:* {'AI (русская модель)' if analysis.get('mode') == 'ai' else 'Базовый'}\n\n"
+            
+            # AI саммари
+            msg += f"📝 *САММАРИ НОВОСТЕЙ:*\n"
+            msg += f"{analysis['summary']}\n\n"
+            
+            # Торговый сигнал
+            msg += f"🎯 *СИГНАЛ:* {signal['emoji']} {signal['action_ru']}\n"
+            msg += f"📊 *Уверенность:* {signal['confidence']}%\n"
+            msg += f"💡 *{signal['reasoning']}*\n\n"
+            
+            if levels['action'] != 'NEUTRAL':
+                # Уровни входа
+                msg += f"🎯 *УРОВНИ ВХОДА:*\n"
+                for level in levels['entry_levels']:
+                    priority_emoji = '🔴' if level['priority'] == 'high' else '🟡' if level['priority'] == 'medium' else '⚪'
+                    msg += f"  {priority_emoji} {level['type'].upper()}: ${level['price']}\n"
+                
+                # Стоп-лосс и тейк-профиты
+                msg += f"\n🛑 *STOP LOSS:* ${levels['stop_loss']}\n"
+                msg += f"\n🎯 *TAKE PROFIT:*\n"
+                msg += f"  📍 Уровень 1: ${levels['take_profit']['level_1']}\n"
+                msg += f"  📍 Уровень 2: ${levels['take_profit']['level_2']}\n"
+                msg += f"  📍 Уровень 3: ${levels['take_profit']['level_3']}\n"
+                
+                if levels['risk_reward'] > 0:
+                    msg += f"\n📈 *Risk/Reward:* 1:{levels['risk_reward']}\n"
+            
+            # Риск-менеджмент
+            msg += f"\n⚠️ *РИСК-МЕНЕДЖМЕНТ:*\n"
+            msg += f"  {levels['risk_level']}\n"
+            msg += f"  💼 {levels['position_size']}\n"
+            
+            # Отправляем
+            await self.bot.send_message(
+                chat_id=self.chat_id,
+                text=msg,
+                parse_mode='Markdown',
+                disable_web_page_preview=True
+            )
+            
+            logger.info(f"✅ Отправлена сводка по {topic}")
+            
+        except Exception as e:
+            logger.error(f"Ошибка отправки отчета: {e}")
+    
+    def save_analysis(self, analysis: Dict):
+        """Сохранение анализа в базу"""
+        db_dir = os.path.expanduser('~/.trading_news')
+        db_path = os.path.join(db_dir, 'news_bot.db')
+        
+        conn = sqlite3.connect(db_path)
+        cursor = conn.cursor()
+        
+        try:
+            cursor.execute('''
+                INSERT INTO analysis_history 
+                (timestamp, date, topic, news_count, summary, sentiment, sentiment_score, signal, confidence)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ''', (
+                datetime.now().strftime('%H:%M'),
+                datetime.now().strftime('%Y-%m-%d'),
+                analysis['topic'],
+                analysis['news_count'],
+                analysis['summary'][:500],
+                analysis['sentiment'],
+                analysis.get('sentiment_score', 0),
+                analysis['signal']['action'],
+                analysis['signal']['confidence']
+            ))
+            conn.commit()
+        except Exception as e:
+            logger.error(f"Ошибка сохранения: {e}")
+        finally:
+            conn.close()
+    
+    async def run_periodic_analysis(self, interval_minutes: int = 15):
+        """Периодический запуск анализа каждые N минут"""
+        logger.info("🚀 Бот запущен. Режим: периодический анализ новостей")
+        logger.info(f"📅 Анализируются новости за последние {self.history_hours} часов")
+        logger.info(f"🔄 Проверка каждые {interval_minutes} минут")
+        logger.info("🌐 Источники: RSS и ru.tradingview.com")
+        logger.info("🤖 Модель: IlyaGusev/mbart_ru_sum_gazeta (русскоязычная)")
+        
+        # Запускаем первый анализ сразу
+        logger.info("🕘 Запуск первого анализа...")
+        await self.analyze_and_send_report()
+        
+        # Счетчик для отслеживания
+        check_count = 1
+        
+        while True:
+            try:
+                # Ждем указанное количество минут
+                await asyncio.sleep(interval_minutes * 60)
+                check_count += 1
+                
+                # Запускаем анализ
+                logger.info(f"🔄 Запуск анализа #{check_count}")
+                await self.analyze_and_send_report()
+                
+            except Exception as e:
+                logger.error(f"Ошибка: {e}")
+                await asyncio.sleep(60)
+
+
+async def main():
+    """Основная функция"""
+    token = os.getenv('TELEGRAM_TOKEN')
+    chat_id = os.getenv('TELEGRAM_CHAT_ID')
+    check_interval = int(os.getenv('CHECK_INTERVAL', '15'))  # Интервал в минутах
+    
+    if not token or not chat_id:
+        logger.error("❌ Нет TELEGRAM_TOKEN или TELEGRAM_CHAT_ID в .env")
+        return
+    
+    bot = NewsBot(token, chat_id)
+    
+    try:
+        await bot.run_periodic_analysis(check_interval)
+    except KeyboardInterrupt:
+        logger.info("👋 Бот остановлен")
+    except Exception as e:
+        logger.error(f"💥 Критическая ошибка: {e}")
+
+
+if __name__ == "__main__":
+    if not os.path.exists('.env'):
+        with open('.env', 'w') as f:
+            f.write("""# Telegram Bot Settings
+TELEGRAM_TOKEN=your_telegram_bot_token_here
+TELEGRAM_CHAT_ID=your_chat_id_here
+CHECK_INTERVAL=15
+""")
+        logger.info("📄 Создан .env. Заполните его!")
+        logger.info("🤖 Получить токен: @BotFather в Telegram")
+        logger.info("⏱ CHECK_INTERVAL - интервал проверки в минутах (по умолчанию 15)")
+    
+    asyncio.run(main())

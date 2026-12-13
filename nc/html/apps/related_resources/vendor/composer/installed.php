@@ -3,7 +3,7 @@
         'name' => 'nextcloud/related_resources',
         'pretty_version' => 'dev-stable35',
         'version' => 'dev-stable35',
-        'reference' => 'c7b23b93782c50a4dd5936164b726f0e23d4f11f',
+        'reference' => '8337ddf49ab0774d216a78626b6eaadc889b5920',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'nextcloud/related_resources' => array(
             'pretty_version' => 'dev-stable35',
             'version' => 'dev-stable35',
-            'reference' => 'c7b23b93782c50a4dd5936164b726f0e23d4f11f',
+            'reference' => '8337ddf49ab0774d216a78626b6eaadc889b5920',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

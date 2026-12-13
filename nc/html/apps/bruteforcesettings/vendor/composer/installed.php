@@ -3,7 +3,7 @@
         'name' => 'nextcloud/bruteforcesttings',
         'pretty_version' => 'dev-stable35',
         'version' => 'dev-stable35',
-        'reference' => 'e64e53e711ff40c528c9669b4cb57640786379e1',
+        'reference' => '44b232e6b0e5b4c86ee5bc4756c201659e25aa7b',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'nextcloud/bruteforcesttings' => array(
             'pretty_version' => 'dev-stable35',
             'version' => 'dev-stable35',
-            'reference' => 'e64e53e711ff40c528c9669b4cb57640786379e1',
+            'reference' => '44b232e6b0e5b4c86ee5bc4756c201659e25aa7b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
