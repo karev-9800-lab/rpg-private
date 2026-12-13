@@ -3,7 +3,7 @@
         'name' => 'nextcloud/circles',
         'pretty_version' => 'dev-stable35',
         'version' => 'dev-stable35',
-        'reference' => 'f7d037fbbdef3c9628054010a88d7852ce105a28',
+        'reference' => 'c1bdf7eb4145e1fddbaf06f8ad62686072e6f02d',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'nextcloud/circles' => array(
             'pretty_version' => 'dev-stable35',
             'version' => 'dev-stable35',
-            'reference' => 'f7d037fbbdef3c9628054010a88d7852ce105a28',
+            'reference' => 'c1bdf7eb4145e1fddbaf06f8ad62686072e6f02d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

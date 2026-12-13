@@ -21,6 +21,8 @@ use OCP\AppFramework\Services\IAppConfig;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\Authentication\Exceptions\InvalidTokenException;
 use OCP\Authentication\Token\IToken;
+use OCP\Config\IUserConfig;
+use OCP\Config\ValueType;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\Http\Client\IClientService;
 use OCP\Http\Client\IPromise;
@@ -58,6 +60,12 @@ class Push {
 	 */
 	public const DEVICE_LIMIT = 20;
 
+	public const DESIRED_SUBJECT_LENGTH = 160;
+	public const CONTENT_LENGTH_PUSH_PROXY = 200;
+	public const CONTENT_LENGTH_WEBPUSH = 3000;
+
+	public const MAX_PROXY_ERROR_LENGTH = 500;
+
 	protected ICache $cache;
 	protected ?OutputInterface $output = null;
 	protected bool $limitedOutput = true;
@@ -85,6 +93,10 @@ class Push {
 	 */
 	protected array $userStatuses = [];
 	/**
+	 * @psalm-var array<string, bool>
+	 */
+	protected array $userEnabled = [];
+	/**
 	 * @psalm-var array<string, list<array{id: int, uid: string, token: int, endpoint: string, ua_public: string, auth: string, app_types: string, activated: bool, activation_token: string}>>
 	 */
 	protected array $userWebPushDevices = [];
@@ -102,6 +114,7 @@ class Push {
 		protected IUserManager $userManager,
 		protected INotificationManager $notificationManager,
 		protected IConfig $config,
+		protected IUserConfig $userConfig,
 		protected IAppConfig $appConfig,
 		protected IGlobalAppConfig $globalAppConfig,
 		protected WebPushClient $wpClient,
@@ -158,6 +171,10 @@ class Push {
 			foreach ($missingProxyDevicesFor as $userId) {
 				$this->userProxyDevices[$userId] = $newUserProxyDevices[$userId] ?? [];
 			}
+			$this->loadEnabledStates(array_filter(
+				$this->loadDevicesForUsers,
+				fn (string $userId): bool => !empty($this->userWebPushDevices[$userId]) || !empty($this->userProxyDevices[$userId]),
+			));
 			$this->loadDevicesForUsers = [];
 		}
 
@@ -197,6 +214,21 @@ class Push {
 		$this->deferPayloads = false;
 		$this->wpClient->flush(fn ($r) => $this->webPushCallback($r));
 		$this->sendNotificationsToProxies();
+	}
+
+	/**
+	 * @param string[] $userIds
+	 */
+	protected function loadEnabledStates(array $userIds): void {
+		$missing = array_values(array_diff($userIds, array_keys($this->userEnabled)));
+		if (empty($missing)) {
+			return;
+		}
+
+		$values = $this->userConfig->getValuesByUsers('core', 'enabled', ValueType::BOOL, $missing);
+		foreach ($missing as $userId) {
+			$this->userEnabled[$userId] = ($values[$userId] ?? true) !== false;
+		}
 	}
 
 	/**
@@ -357,13 +389,19 @@ class Push {
 			return;
 		}
 
+		$this->loadEnabledStates([$notification->getUser()]);
+		if (!$this->userEnabled[$notification->getUser()]) {
+			$this->printInfo('<error>User is disabled - no push notifications will be sent</error>');
+			return;
+		}
+
 		if (!$notification->isValidParsed()) {
 			$language = $this->l10nFactory->getUserLanguage($user);
 			$this->printInfo('Language is set to ' . $language);
 
 			try {
 				$this->notificationManager->setPreparingPushNotification(true);
-				$notification = $this->notificationManager->prepare($notification, $language);
+				$notification = $this->notificationManager->prepare(clone $notification, $language);
 			} catch (AlreadyProcessedException|IncompleteParsedNotificationException|\InvalidArgumentException $e) {
 				// FIXME remove \InvalidArgumentException in Nextcloud 39
 				$this->printInfo('Error when preparing notification for push: ' . $e::class);
@@ -411,7 +449,7 @@ class Push {
 			}
 
 			try {
-				$data = $this->encodeNotif($id, $notification, 3000);
+				$data = $this->encodeNotif($id, $notification, false);
 				$urgency = $this->getNotifTopicAndUrgency($data['app'], $data['type'])['urgency'];
 				$this->wpClient->enqueue(
 					$device['endpoint'],
@@ -772,7 +810,7 @@ class Push {
 			// Server responded with 5xx
 			$response = $e->getResponse();
 			$body = $response->getBody()->getContents();
-			$error = \is_string($body) ? $body : ('no reason given (' . $response->getStatusCode() . ')');
+			$error = \is_string($body) ? mb_strcut($body, 0, self::MAX_PROXY_ERROR_LENGTH) : ('no reason given (' . $response->getStatusCode() . ')');
 
 			$this->log->debug('Could not send notification to push server [{url}]: {error}', [
 				'error' => $error,
@@ -820,7 +858,7 @@ class Push {
 			if ($status === Http::STATUS_TOO_MANY_REQUESTS) {
 				$this->appConfig->setAppValueInt('rate_limit_reached', $this->timeFactory->getTime());
 			}
-			$error = $body && $bodyData === null ? $body : 'no reason given';
+			$error = $body && $bodyData === null ? mb_strcut($body, 0, self::MAX_PROXY_ERROR_LENGTH) : 'no reason given';
 			$this->printInfo('<error>Could not send notification to push server [' . $proxyServer . ']</error>', '<error>' . $error . '</error>');
 			$this->log->warning('Could not send notification to push server [{url}]: {error}', [
 				'error' => $error,
@@ -828,7 +866,7 @@ class Push {
 				'app' => 'notifications',
 			]);
 		} else {
-			$error = $body && $bodyData === null ? $body : 'no reason given';
+			$error = $body && $bodyData === null ? mb_strcut($body, 0, self::MAX_PROXY_ERROR_LENGTH) : 'no reason given';
 			$this->printInfo('<comment>Push notification sent but response was not parsable, using an outdated push proxy? [' . $proxyServer . ']</comment>', '<comment>' . $error . '</comment>');
 			$this->log->info('Push notification sent but response was not parsable, using an outdated push proxy? [{url}]: {error}', [
 				'error' => $error,
@@ -842,11 +880,8 @@ class Push {
 	 * @throws InvalidDeviceTokenException
 	 */
 	protected function validateTokenAndGetAge(int $tokenId): int {
-		// This is a web session token
-		if ($tokenId < 0) {
-			// Temporarily allowing all
-			return 0;
-		}
+		// Browser subscriptions store the negated session token id
+		$tokenId = abs($tokenId);
 
 		$age = $this->cache->get('t' . $tokenId);
 
@@ -899,13 +934,11 @@ class Push {
 	}
 
 	/**
-	 * @param int $id
-	 * @param INotification $notification
-	 * @param int $maxLength max length of the push notification (shorter than 240 for proxy push, 3993 for webpush)
-	 * @return array
 	 * @psalm-return array{nid: int, app: string, subject: string, type: string, id: string, link?: string}
 	 */
-	protected function encodeNotif(int $id, INotification $notification, int $maxLength): array {
+	protected function encodeNotif(int $id, INotification $notification, bool $isPushProxy): array {
+		$maxLength = $isPushProxy ? self::CONTENT_LENGTH_PUSH_PROXY : self::CONTENT_LENGTH_WEBPUSH;
+
 		$data = [
 			'nid' => $id,
 			'app' => $notification->getApp(),
@@ -917,13 +950,24 @@ class Push {
 		// The link lets the service worker navigate on notificationclick; the
 		// subject budget below shrinks accordingly, very long links are dropped
 		$link = $notification->getLink();
-		if ($link !== '' && strlen($link) < 128) {
+		if (!$isPushProxy && $link !== '') {
 			$data['link'] = $link;
 		}
 
 		// Max length of encryption is ~240, so we need to make sure the subject is shorter.
 		// Also, subtract two for encapsulating quotes will be added.
 		$maxDataLength = $maxLength - strlen((string)json_encode($data)) - 2;
+
+		if ($maxDataLength < self::DESIRED_SUBJECT_LENGTH && isset($data['link'])) {
+			// Remove the link to try saving data bytes
+			unset($data['link']);
+			$maxDataLength = $maxLength - strlen((string)json_encode($data)) - 2;
+		}
+
+		if ($maxDataLength <= 0) {
+			return $data;
+		}
+
 		$data['subject'] = Util::shortenMultibyteString($notification->getParsedSubject(), $maxDataLength);
 		if ($notification->getParsedSubject() !== $data['subject']) {
 			$data['subject'] .= '…';
@@ -1018,7 +1062,7 @@ class Push {
 	 * @throws \RuntimeException
 	 */
 	protected function encryptAndSign(#[\SensitiveParameter] string $userPrivateKey, #[\SensitiveParameter] array $device, int $id, INotification $notification): array {
-		$data = $this->encodeNotif($id, $notification, 200);
+		$data = $this->encodeNotif($id, $notification, true);
 		$ret = $this->getNotifTopicAndUrgency($data['app'], $data['type']);
 		$priority = $ret['urgency'];
 		$type = $ret['type'];
@@ -1187,16 +1231,30 @@ class Push {
 		return $devices;
 	}
 
+	public function deleteDevicesForUser(string $uid): void {
+		$query = $this->db->getQueryBuilder();
+		$query->delete('notifications_pushhash')
+			->where($query->expr()->eq('uid', $query->createNamedParameter($uid)));
+		$query->executeStatement();
+
+		$query = $this->db->getQueryBuilder();
+		$query->delete('notifications_webpush')
+			->where($query->expr()->eq('uid', $query->createNamedParameter($uid)));
+		$query->executeStatement();
+	}
+
 	/**
 	 * @param int $tokenId
 	 * @return bool
 	 */
-	protected function deleteWebPushToken(int $tokenId): bool {
+	public function deleteWebPushToken(int $tokenId): bool {
 		$query = $this->db->getQueryBuilder();
 		$query->delete('notifications_webpush')
 			->where($query->expr()->eq('token', $query->createNamedParameter($tokenId, IQueryBuilder::PARAM_INT)));
 
-		return $query->executeStatement() !== 0;
+		$result = $query->executeStatement() !== 0;
+		$this->cache->remove('t' . abs($tokenId));
+		return $result;
 	}
 
 	/**
@@ -1205,22 +1263,29 @@ class Push {
 	 */
 	protected function deleteWebPushTokenByEndpoint(#[\SensitiveParameter] string $endpoint): bool {
 		$query = $this->db->getQueryBuilder();
-		$query->delete('notifications_webpush')
+		$query->select('token')
+			->from('notifications_webpush')
 			->where($query->expr()->eq('endpoint', $query->createNamedParameter($endpoint)));
 
-		return $query->executeStatement() !== 0;
+		$result = $query->executeQuery();
+		$tokenId = (int)$result->fetchOne();
+		$result->closeCursor();
+
+		return $this->deleteWebPushToken($tokenId);
 	}
 
 	/**
 	 * @param int $tokenId
 	 * @return bool
 	 */
-	protected function deleteProxyPushToken(int $tokenId): bool {
+	public function deleteProxyPushToken(int $tokenId): bool {
 		$query = $this->db->getQueryBuilder();
 		$query->delete('notifications_pushhash')
 			->where($query->expr()->eq('token', $query->createNamedParameter($tokenId, IQueryBuilder::PARAM_INT)));
 
-		return $query->executeStatement() !== 0;
+		$result = $query->executeStatement() !== 0;
+		$this->cache->remove('t' . $tokenId);
+		return $result;
 	}
 
 	/**
@@ -1229,11 +1294,16 @@ class Push {
 	 */
 	protected function deleteProxyPushTokenByDeviceIdentifier(string $proxyServer, string $deviceIdentifier): bool {
 		$query = $this->db->getQueryBuilder();
-		$query->delete('notifications_pushhash')
+		$query->select('token')
+			->from('notifications_pushhash')
 			->where($query->expr()->eq('proxyserver', $query->createNamedParameter($proxyServer)))
 			->andWhere($query->expr()->eq('deviceidentifier', $query->createNamedParameter($deviceIdentifier)));
 
-		return $query->executeStatement() !== 0;
+		$result = $query->executeQuery();
+		$tokenId = (int)$result->fetchOne();
+		$result->closeCursor();
+
+		return $this->deleteProxyPushToken($tokenId);
 	}
 
 	protected function createPushSubscriptionKey(): string {

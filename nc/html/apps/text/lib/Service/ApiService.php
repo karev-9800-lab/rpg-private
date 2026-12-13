@@ -14,9 +14,11 @@ use InvalidArgumentException;
 use OCA\NotifyPush\Queue\IQueue;
 use OCA\Text\Context\ContextManager;
 use OCA\Text\Context\IContext;
+use OCA\Text\Context\ILockingContext;
 use OCA\Text\Context\NewSessionData;
 use OCA\Text\Db\Document;
 use OCA\Text\Db\Session;
+use OCA\Text\Exception\DocumentLockedException;
 use OCA\Text\Exception\DocumentSaveConflictException;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Http;
@@ -93,8 +95,7 @@ class ApiService {
 	public function close(string $documentId, int $sessionId, string $sessionToken, IShare|IUser $auth): DataResponse {
 		$this->sessionService->closeSession($documentId, $sessionId, $sessionToken);
 		$this->sessionService->removeInactiveSessionsWithoutSteps($documentId);
-		$activeSessions = $this->sessionService->getActiveSessions($documentId);
-		if (count($activeSessions) === 0) {
+		if (!$this->sessionService->hasRecentlyActiveSessions($documentId)) {
 			$document = $this->documentService->getDocument($documentId);
 			if ($document !== null) {
 				$type = $document->getContextType();
@@ -133,6 +134,11 @@ class ApiService {
 			return new DataResponse(['error' => $this->l10n->t('Editing session has expired. Please reload the page.')], Http::STATUS_PRECONDITION_FAILED);
 		} catch (NotPermittedException) {
 			return new DataResponse(['error' => $this->l10n->t('This document is read-only.')], Http::STATUS_FORBIDDEN);
+		} catch (DocumentLockedException $e) {
+			return new DataResponse([
+				'error' => $this->l10n->t('This file is currently locked.'),
+				'lock' => $e->getLock(),
+			], Http::STATUS_LOCKED);
 		}
 		return new DataResponse($result);
 	}
@@ -175,6 +181,9 @@ class ApiService {
 			$id = $document->getContextId();
 			$context = $this->contextManager->getContext($type, $id, $auth);
 			$result['readOnly'] = $context->isReadOnly();
+			if ($context instanceof ILockingContext) {
+				$result['lock'] = $context->getLock();
+			}
 		} catch (NotPermittedException|NotFoundException|InvalidPathException $e) {
 			$this->logger->info($e->getMessage(), ['exception' => $e]);
 			return new DataResponse([
@@ -190,7 +199,10 @@ class ApiService {
 		return new DataResponse($result, Http::STATUS_OK);
 	}
 
-	public function save(Document $document, IShare|IUser $auth, int $version, string $autosaveContent, string $documentState, bool $force = false, bool $manualSave = false): DataResponse {
+	/**
+	 * @param ?Session $closeAfterSave session to close once the changes are saved, e.g. when the page unloads
+	 */
+	public function save(Document $document, IShare|IUser $auth, int $version, string $autosaveContent, string $documentState, bool $force = false, bool $manualSave = false, ?Session $closeAfterSave = null): DataResponse {
 		try {
 			$type = $document->getContextType();
 			$id = $document->getContextId();
@@ -202,11 +214,10 @@ class ApiService {
 			], Http::STATUS_NOT_FOUND);
 		}
 
-		$result = [];
 		try {
-			$result['document'] = $this->documentService->autosave($document, $context, $version, $autosaveContent, $documentState, $force, $manualSave);
+			$saved = $this->documentService->autosave($document, $context, $version, $autosaveContent, $documentState, $force, $manualSave);
 		} catch (DocumentSaveConflictException $e) {
-			$result['outsideChange'] = $e->getContent();
+			return new DataResponse(['outsideChange' => $e->getContent()], Http::STATUS_CONFLICT);
 		} catch (NotPermittedException) {
 			return new DataResponse([
 				'error' => $this->l10n->t('Read-only permission cannot save document changes. Please reload the page.')
@@ -220,7 +231,11 @@ class ApiService {
 			], Http::STATUS_INTERNAL_SERVER_ERROR);
 		}
 
-		return new DataResponse($result, isset($result['outsideChange']) ? Http::STATUS_CONFLICT : Http::STATUS_OK);
+		// Keep the session if the changes were not saved, so they are not lost with it
+		if ($closeAfterSave !== null && $saved->getLastSavedVersion() >= $version) {
+			$this->close((string)$document->id, $closeAfterSave->getId(), $closeAfterSave->getToken(), $auth);
+		}
+		return new DataResponse(['document' => $saved]);
 	}
 
 	public function updateSession(Session $session, string $guestName): DataResponse {

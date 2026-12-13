@@ -1868,3 +1868,54 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 psycopg2.OperationalError: connection to server at "postgres" (172.26.0.5), port 5432 failed: fe_sendauth: no password supplied
 
+Traceback (most recent call last):
+  File "/app/analyze_evening.py", line 21, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_evening.py", line 13, in main
+    with db.get_connection() as conn:
+  File "/usr/local/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/app/rpg_system/db_manager.py", line 15, in get_connection
+    conn = psycopg2.connect(**self.conn_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres" (172.26.0.5), port 5432 failed: fe_sendauth: no password supplied
+
+Traceback (most recent call last):
+  File "/app/analyze_evening.py", line 21, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_evening.py", line 13, in main
+    with db.get_connection() as conn:
+  File "/usr/local/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/app/rpg_system/db_manager.py", line 15, in get_connection
+    conn = psycopg2.connect(**self.conn_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres" (172.26.0.5), port 5432 failed: fe_sendauth: no password supplied
+
+Traceback (most recent call last):
+  File "/app/analyze_evening.py", line 21, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_evening.py", line 13, in main
+    with db.get_connection() as conn:
+  File "/usr/local/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/app/rpg_system/db_manager.py", line 15, in get_connection
+    conn = psycopg2.connect(**self.conn_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres" (172.26.0.5), port 5432 failed: fe_sendauth: no password supplied
+

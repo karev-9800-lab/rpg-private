@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  # ============================================
+  # ТЕЛЕГРАМ БОТЫ
+  # ============================================
+  
+  invest:
+    build: ./bots/invest
+    container_name: invest
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs/bot1:/app/logs
+    networks:
+      - bot-network
+
+  schedule:
+    build: ./bots/schedule
+    container_name: schedule
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs/bot2:/app/logs
+    networks:
+      - bot-network
+
+  tgbot:
+    build: ./bots/tgbot
+    container_name: tgbot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs/bot3:/app/logs
+    networks:
+      - bot-network
+  trade:
+    build: ./bots/tradingNews
+    container_name: trade
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs/bot3:/app/logs
+    networks:
+      - bot-network
+  # Добавьте остальных ботов по аналогии
+
+networks:
+  bot-network:
+    driver: bridge

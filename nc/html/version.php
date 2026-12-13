@@ -1,6 +1,6 @@
 <?php 
-$OC_Version = array(35,0,3,2);
-$OC_VersionString = '35.0.3';
+$OC_Version = array(35,0,4,3);
+$OC_VersionString = '35.0.4';
 $OC_Edition = '';
 $OC_Channel = 'stable';
 $OC_VersionCanBeUpgradedFrom = array (
@@ -17,5 +17,5 @@ $OC_VersionCanBeUpgradedFrom = array (
     '10.16' => true,
   ),
 );
-$OC_Build = '2026-11-12T14:11:48+00:00 7764ef4927e5f85071e495ce7602ccd247bb6b30';
+$OC_Build = '2026-12-10T14:05:05+00:00 35fbfa08a0a68ab6eb940aaec12356160acebf82';
 $vendor = 'nextcloud';

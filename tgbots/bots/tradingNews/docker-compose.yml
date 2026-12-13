@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  trading_bot:
+    build: .
+    container_name: trading_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Монтируем папки для сохранения данных
+      - ./logs:/app/logs
+      - ./data:/app/data
+    # Порт не нужен, бот работает через Telegram API
+    networks:
+      - trading-network
+    # Мониторинг здоровья
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    # Ограничения ресурсов для Orange Pi
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+networks:
+  trading-network:
+    driver: bridge
+
+# Опционально: добавить volume для постоянного хранения
+volumes:
+  trading_data:
+    driver: local

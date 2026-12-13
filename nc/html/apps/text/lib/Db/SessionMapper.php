@@ -69,17 +69,6 @@ class SessionMapper extends QBMapper {
 		return $this->findEntities($qb);
 	}
 
-	public function countAll(string $documentId): int {
-		$qb = $this->db->getQueryBuilder();
-		$qb->select('id', 'color', 'document_id', 'last_awareness_message', 'last_contact', 'user_id', 'guest_name')
-			->from($this->getTableName())
-			->where($qb->expr()->eq('document_id', $qb->createNamedParameter($documentId)));
-		$result = $qb->executeQuery();
-		$count = (int)$result->fetchOne();
-		$result->closeCursor();
-		return $count;
-	}
-
 	/**
 	 * @return Session[]
 	 *
@@ -107,6 +96,46 @@ class SessionMapper extends QBMapper {
 			->where($qb->expr()->lt('last_contact', $qb->createNamedParameter(time() - SessionService::SESSION_VALID_TIME)));
 
 		return $this->findEntities($qb);
+	}
+
+	/**
+	 * @param ?string $exceptUserId ignore the sessions of this user, guest sessions always count
+	 */
+	public function hasContactSince(string $documentId, int $since, ?string $exceptUserId = null): bool {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id')
+			->from($this->getTableName())
+			->where($qb->expr()->eq('document_id', $qb->createNamedParameter($documentId)))
+			->andWhere($qb->expr()->gte('last_contact', $qb->createNamedParameter($since, IQueryBuilder::PARAM_INT)))
+			->setMaxResults(1);
+		if ($exceptUserId !== null) {
+			$qb->andWhere($qb->expr()->orX(
+				$qb->expr()->isNull('user_id'),
+				$qb->expr()->neq('user_id', $qb->createNamedParameter($exceptUserId)),
+			));
+		}
+
+		$result = $qb->executeQuery();
+		$found = $result->fetchOne() !== false;
+		$result->closeCursor();
+		return $found;
+	}
+
+	/**
+	 * Get the documents with session contact since the given timestamp
+	 *
+	 * @return list<string>
+	 */
+	public function findDocumentIdsWithContactSince(int $since): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->selectDistinct('document_id')
+			->from($this->getTableName())
+			->where($qb->expr()->gte('last_contact', $qb->createNamedParameter($since, IQueryBuilder::PARAM_INT)));
+
+		$result = $qb->executeQuery();
+		$documentIds = array_map(fn ($row) => (string)$row['document_id'], $result->fetchAllAssociative());
+		$result->closeCursor();
+		return $documentIds;
 	}
 
 	public function deleteInactiveWithoutSteps(?string $documentId = null): int {

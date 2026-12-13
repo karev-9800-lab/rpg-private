@@ -41,6 +41,19 @@ class DocumentMapper extends QBMapper {
 		return Document::fromRow($data);
 	}
 
+	/**
+	 * @return list<Document> ordered by id
+	 */
+	public function findAfter(string $documentId, int $limit): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')
+			->from($this->getTableName())
+			->where($qb->expr()->gt('id', $qb->createNamedParameter($documentId, IQueryBuilder::PARAM_INT)))
+			->orderBy('id', 'ASC')
+			->setMaxResults($limit);
+		return $this->findEntities($qb);
+	}
+
 	public function load(string $type, int $id): ?Document {
 		/* @var $qb IQueryBuilder */
 		$qb = $this->db->getQueryBuilder();
@@ -88,16 +101,6 @@ class DocumentMapper extends QBMapper {
 		} finally {
 			$result->closeCursor();
 		}
-	}
-
-	public function countAll(): int {
-		$qb = $this->db->getQueryBuilder();
-		$qb->select($qb->func()->count('id'))
-			->from($this->getTableName());
-		$result = $qb->executeQuery();
-		$count = (int)$result->fetchOne();
-		$result->closeCursor();
-		return $count;
 	}
 
 	public function clearAll(): void {
