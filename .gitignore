@@ -3,8 +3,12 @@ __pycache__
 venv/
 .gitlab-ci.yml.bk
 tasks.bk/**
-/nc/data/
+/nc/data/*
+/nc/html/*
 /navidrome/data/*
+/navidrome/slskd_data
+/navidrome/qbit-config/qBittorrent/logs/*
+/navidrome/lidarr_config/
 /bots/upwork/profile
 /nc/db/*
 /ollama/ollama_data/*
