@@ -3874,3 +3874,477 @@ FeedUrl: https://www.darkfox8.cc/derniers
 2026-12-14 03:26:30.9|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
 2026-12-14 03:26:31.0|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
 2026-12-14 03:26:31.3|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:41:55.3|Info|ReleaseSearchService|Searching indexer(s): [The Pirate Bay] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050]
+2026-12-14 03:41:55.3|Debug|Cardigann|Adding request for The Pirate Bay: https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 03:41:55.3|Debug|Cardigann|Downloading Feed https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:41:55.3|Info|ReleaseSearchService|Searching indexer(s): [dmhy] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:41:55.3|Debug|Cardigann|Adding request for dmhy: https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:41:55.3|Debug|Cardigann|Downloading Feed https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:41:55.3|Info|ReleaseSearchService|Searching indexer(s): [BigFANGroup] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060]
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:41:55.3|Info|ReleaseSearchService|Searching indexer(s): [TorrentDownload] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050]
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:41:55.3|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:41:55.3|Info|ReleaseSearchService|Searching indexer(s): [Torrent9] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 03:41:55.3|Debug|Cardigann|Adding request for BigFANGroup: https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 03:41:55.3|Debug|Cardigann|Downloading Feed https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 03:41:55.3|Debug|Cardigann|Adding request for Torrent9: https://www7.torrent9.to/home/
+2026-12-14 03:41:55.3|Debug|Cardigann|Downloading Feed https://www7.torrent9.to/home/
+2026-12-14 03:41:55.3|Debug|Cardigann|Adding request for TorrentDownload: https://www.torrentdownload.info/
+2026-12-14 03:41:55.3|Debug|Cardigann|Downloading Feed https://www.torrentdownload.info/
+2026-12-14 03:41:55.3|Info|ReleaseSearchService|Searching indexer(s): [RuTracker.org] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010]
+2026-12-14 03:41:55.3|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715
+2026-12-14 03:42:00.4|Debug|ReleaseSearchService|Total of 10 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050] from 1 indexer(s)
+2026-12-14 03:42:00.5|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
+2026-12-14 03:42:03.3|Debug|ReleaseSearchService|Total of 0 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050] from 1 indexer(s)
+2026-12-14 03:42:03.8|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 03:42:04.1|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 03:42:04.4|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 03:42:04.4|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=1716%2C1796%2C1797%2C1719%2C1778%2C1779%2C1780%2C1720%2C798%2C1724%2C1725%2C1730%2C1731%2C1726%2C1727%2C1815%2C1816%2C1728%2C1729%2C2230%2C2231%2C1732%2C1736%2C1737%2C1738%2C1739%2C1740%2C1741%2C1773%2C202%2C172%2C236%2C1742%2C1743%2C1744%2C1745%2C1746%2C1747%2C1748%2C1749%2C2175%2C2174%2C722%2C737%2C738%2C464%2C463%2C739%2C740%2C951%2C952%2C1821%2C1844%2C1822%2C1894%2C1895%2C460%2C1818%2C1819%2C1847%2C1824%2C1807%2C1829%2C1830%2C1831%2C1857%2C1859%2C1858%2C840%2C1860%2C1825%2C1826%2C1827%2C1828%2C1808%2C797%2C1805%2C1832%2C1833%2C1834%2C1836%2C1837%2C1839%2C454%2C1838%2C1840%2C1841%2C2229%2C1809%2C1861%2C1862%2C1947%2C1946%2C1945%2C1944%2C1810%2C1864%2C1865%2C1871%2C1867%2C1869%2C1873%2C1811%2C1868%2C1875%2C1877%2C1878%2C1907%2C1880%2C1881%2C466%2C465%2C1866%2C406%2C1299%2C1884%2C1164%2C2513%2C1397%2C2512%2C1885%2C1163%2C2302%2C2303%2C1755%2C1757%2C1893%2C1890%2C2219%2C1660%2C506%2C1835%2C1625%2C1217%2C974%2C1444%2C2401%2C239%2C450%2C2301%2C123%2C1756%2C1758%2C1766%2C1754%2C860%2C453%2C1170%2C1759%2C1852%2C413%2C445%2C702%2C1990%2C1793%2C1141%2C1775%2C1227%2C475%2C1121%2C431%2C2378%2C2383%2C2305%2C1782%2C1787%2C1789%2C1791%2C1912%2C1189%2C2403%2C984%2C983%2C2352%2C2384%2C1142%2C1107%2C1228%2C988%2C1122%2C986%2C2379%2C2088%2C2304%2C1783%2C1788%2C1790%2C1792%2C1886%2C2509%2C2507%2C2263%2C2511%2C2264%2C2262%2C2261%2C1887%2C2531%2C2400%2C1812
+2026-12-14 03:42:04.8|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 03:42:04.8|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=655%2C1777%2C2530%2C2529%2C1781%2C2508%2C2426%2C2351%2C2306%2C1795%2C2271%2C1913%2C1784%2C1892%2C2266%2C518%2C2236%2C1909%2C1927%2C2240%2C2248%2C2244%2C148
+2026-12-14 03:42:07.0|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 03:42:07.0|Debug|ReleaseSearchService|Total of 146 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010] from 1 indexer(s)
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:57:25.4|Info|ReleaseSearchService|Searching indexer(s): [BigFANGroup] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060]
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:57:25.4|Debug|Cardigann|Adding request for BigFANGroup: https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 03:57:25.4|Info|ReleaseSearchService|Searching indexer(s): [dmhy] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 03:57:25.4|Debug|Cardigann|Downloading Feed https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 03:57:25.4|Debug|Cardigann|Adding request for dmhy: https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 03:57:25.4|Debug|Cardigann|Downloading Feed https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:57:25.4|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:57:25.4|Info|ReleaseSearchService|Searching indexer(s): [Torrent9] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 03:57:25.4|Debug|Cardigann|Adding request for Torrent9: https://www7.torrent9.to/home/
+2026-12-14 03:57:25.4|Debug|Cardigann|Downloading Feed https://www7.torrent9.to/home/
+2026-12-14 03:57:25.4|Info|ReleaseSearchService|Searching indexer(s): [RuTracker.org] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010]
+2026-12-14 03:57:25.4|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715
+2026-12-14 03:57:25.5|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:57:25.5|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:57:25.5|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:57:25.5|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:57:25.5|Info|ReleaseSearchService|Searching indexer(s): [The Pirate Bay] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050]
+2026-12-14 03:57:25.5|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 03:57:25.5|Debug|Cardigann|Adding request for The Pirate Bay: https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 03:57:25.5|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 03:57:25.5|Debug|Cardigann|Downloading Feed https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 03:57:25.5|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 03:57:25.5|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 03:57:25.5|Info|ReleaseSearchService|Searching indexer(s): [TorrentDownload] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050]
+2026-12-14 03:57:25.5|Debug|Cardigann|Adding request for TorrentDownload: https://www.torrentdownload.info/
+2026-12-14 03:57:25.5|Debug|Cardigann|Downloading Feed https://www.torrentdownload.info/
+2026-12-14 03:57:26.1|Debug|ReleaseSearchService|Total of 2 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050] from 1 indexer(s)
+2026-12-14 03:57:31.1|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
+2026-12-14 03:57:31.2|Debug|ReleaseSearchService|Total of 10 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050] from 1 indexer(s)
+2026-12-14 03:57:31.7|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 03:57:31.7|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=1716%2C1796%2C1797%2C1719%2C1778%2C1779%2C1780%2C1720%2C798%2C1724%2C1725%2C1730%2C1731%2C1726%2C1727%2C1815%2C1816%2C1728%2C1729%2C2230%2C2231%2C1732%2C1736%2C1737%2C1738%2C1739%2C1740%2C1741%2C1773%2C202%2C172%2C236%2C1742%2C1743%2C1744%2C1745%2C1746%2C1747%2C1748%2C1749%2C2175%2C2174%2C722%2C737%2C738%2C464%2C463%2C739%2C740%2C951%2C952%2C1821%2C1844%2C1822%2C1894%2C1895%2C460%2C1818%2C1819%2C1847%2C1824%2C1807%2C1829%2C1830%2C1831%2C1857%2C1859%2C1858%2C840%2C1860%2C1825%2C1826%2C1827%2C1828%2C1808%2C797%2C1805%2C1832%2C1833%2C1834%2C1836%2C1837%2C1839%2C454%2C1838%2C1840%2C1841%2C2229%2C1809%2C1861%2C1862%2C1947%2C1946%2C1945%2C1944%2C1810%2C1864%2C1865%2C1871%2C1867%2C1869%2C1873%2C1811%2C1868%2C1875%2C1877%2C1878%2C1907%2C1880%2C1881%2C466%2C465%2C1866%2C406%2C1299%2C1884%2C1164%2C2513%2C1397%2C2512%2C1885%2C1163%2C2302%2C2303%2C1755%2C1757%2C1893%2C1890%2C2219%2C1660%2C506%2C1835%2C1625%2C1217%2C974%2C1444%2C2401%2C239%2C450%2C2301%2C123%2C1756%2C1758%2C1766%2C1754%2C860%2C453%2C1170%2C1759%2C1852%2C413%2C445%2C702%2C1990%2C1793%2C1141%2C1775%2C1227%2C475%2C1121%2C431%2C2378%2C2383%2C2305%2C1782%2C1787%2C1789%2C1791%2C1912%2C1189%2C2403%2C984%2C983%2C2352%2C2384%2C1142%2C1107%2C1228%2C988%2C1122%2C986%2C2379%2C2088%2C2304%2C1783%2C1788%2C1790%2C1792%2C1886%2C2509%2C2507%2C2263%2C2511%2C2264%2C2262%2C2261%2C1887%2C2531%2C2400%2C1812
+2026-12-14 03:57:31.8|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 03:57:31.8|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 03:57:32.8|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 03:57:32.8|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=655%2C1777%2C2530%2C2529%2C1781%2C2508%2C2426%2C2351%2C2306%2C1795%2C2271%2C1913%2C1784%2C1892%2C2266%2C518%2C2236%2C1909%2C1927%2C2240%2C2248%2C2244%2C148
+2026-12-14 03:57:34.0|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 03:57:34.1|Debug|ReleaseSearchService|Total of 146 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010] from 1 indexer(s)
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:12:55.5|Info|ReleaseSearchService|Searching indexer(s): [The Pirate Bay] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050]
+2026-12-14 04:12:55.5|Info|ReleaseSearchService|Searching indexer(s): [dmhy] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 04:12:55.5|Debug|Cardigann|Adding request for dmhy: https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 04:12:55.5|Debug|Cardigann|Adding request for The Pirate Bay: https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 04:12:55.5|Debug|Cardigann|Downloading Feed https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 04:12:55.5|Debug|Cardigann|Downloading Feed https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 04:12:55.5|Info|ReleaseSearchService|Searching indexer(s): [RuTracker.org] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010]
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:12:55.5|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:12:55.5|Info|ReleaseSearchService|Searching indexer(s): [BigFANGroup] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060]
+2026-12-14 04:12:55.5|Debug|Cardigann|Adding request for BigFANGroup: https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 04:12:55.5|Debug|Cardigann|Downloading Feed https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 04:12:55.5|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715
+2026-12-14 04:12:55.7|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:12:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:12:55.7|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:12:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:12:55.7|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:12:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:12:55.7|Info|ReleaseSearchService|Searching indexer(s): [Torrent9] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 04:12:55.7|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:12:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:12:55.7|Debug|Cardigann|Adding request for Torrent9: https://www7.torrent9.to/home/
+2026-12-14 04:12:55.7|Info|ReleaseSearchService|Searching indexer(s): [TorrentDownload] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050]
+2026-12-14 04:12:55.7|Debug|Cardigann|Downloading Feed https://www7.torrent9.to/home/
+2026-12-14 04:12:55.7|Debug|Cardigann|Adding request for TorrentDownload: https://www.torrentdownload.info/
+2026-12-14 04:12:55.7|Debug|Cardigann|Downloading Feed https://www.torrentdownload.info/
+2026-12-14 04:12:56.5|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 04:13:01.0|Debug|ReleaseSearchService|Total of 2 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050] from 1 indexer(s)
+2026-12-14 04:13:01.3|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
+2026-12-14 04:13:01.5|Debug|ReleaseSearchService|Total of 10 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050] from 1 indexer(s)
+2026-12-14 04:13:01.6|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 04:13:01.7|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=1716%2C1796%2C1797%2C1719%2C1778%2C1779%2C1780%2C1720%2C798%2C1724%2C1725%2C1730%2C1731%2C1726%2C1727%2C1815%2C1816%2C1728%2C1729%2C2230%2C2231%2C1732%2C1736%2C1737%2C1738%2C1739%2C1740%2C1741%2C1773%2C202%2C172%2C236%2C1742%2C1743%2C1744%2C1745%2C1746%2C1747%2C1748%2C1749%2C2175%2C2174%2C722%2C737%2C738%2C464%2C463%2C739%2C740%2C951%2C952%2C1821%2C1844%2C1822%2C1894%2C1895%2C460%2C1818%2C1819%2C1847%2C1824%2C1807%2C1829%2C1830%2C1831%2C1857%2C1859%2C1858%2C840%2C1860%2C1825%2C1826%2C1827%2C1828%2C1808%2C797%2C1805%2C1832%2C1833%2C1834%2C1836%2C1837%2C1839%2C454%2C1838%2C1840%2C1841%2C2229%2C1809%2C1861%2C1862%2C1947%2C1946%2C1945%2C1944%2C1810%2C1864%2C1865%2C1871%2C1867%2C1869%2C1873%2C1811%2C1868%2C1875%2C1877%2C1878%2C1907%2C1880%2C1881%2C466%2C465%2C1866%2C406%2C1299%2C1884%2C1164%2C2513%2C1397%2C2512%2C1885%2C1163%2C2302%2C2303%2C1755%2C1757%2C1893%2C1890%2C2219%2C1660%2C506%2C1835%2C1625%2C1217%2C974%2C1444%2C2401%2C239%2C450%2C2301%2C123%2C1756%2C1758%2C1766%2C1754%2C860%2C453%2C1170%2C1759%2C1852%2C413%2C445%2C702%2C1990%2C1793%2C1141%2C1775%2C1227%2C475%2C1121%2C431%2C2378%2C2383%2C2305%2C1782%2C1787%2C1789%2C1791%2C1912%2C1189%2C2403%2C984%2C983%2C2352%2C2384%2C1142%2C1107%2C1228%2C988%2C1122%2C986%2C2379%2C2088%2C2304%2C1783%2C1788%2C1790%2C1792%2C1886%2C2509%2C2507%2C2263%2C2511%2C2264%2C2262%2C2261%2C1887%2C2531%2C2400%2C1812
+2026-12-14 04:13:01.7|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 04:13:02.1|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 04:13:02.1|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=655%2C1777%2C2530%2C2529%2C1781%2C2508%2C2426%2C2351%2C2306%2C1795%2C2271%2C1913%2C1784%2C1892%2C2266%2C518%2C2236%2C1909%2C1927%2C2240%2C2248%2C2244%2C148
+2026-12-14 04:13:04.0|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 04:13:04.0|Debug|ReleaseSearchService|Total of 146 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010] from 1 indexer(s)
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:28:25.6|Info|ReleaseSearchService|Searching indexer(s): [dmhy] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 04:28:25.6|Debug|Cardigann|Adding request for dmhy: https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 04:28:25.6|Debug|Cardigann|Downloading Feed https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:28:25.6|Info|ReleaseSearchService|Searching indexer(s): [The Pirate Bay] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050]
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:28:25.6|Info|ReleaseSearchService|Searching indexer(s): [TorrentDownload] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050]
+2026-12-14 04:28:25.6|Debug|Cardigann|Adding request for The Pirate Bay: https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 04:28:25.6|Debug|Cardigann|Downloading Feed https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 04:28:25.6|Info|ReleaseSearchService|Searching indexer(s): [Torrent9] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 04:28:25.6|Debug|Cardigann|Adding request for TorrentDownload: https://www.torrentdownload.info/
+2026-12-14 04:28:25.6|Debug|Cardigann|Adding request for Torrent9: https://www7.torrent9.to/home/
+2026-12-14 04:28:25.6|Debug|Cardigann|Downloading Feed https://www7.torrent9.to/home/
+2026-12-14 04:28:25.6|Info|ReleaseSearchService|Searching indexer(s): [RuTracker.org] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010]
+2026-12-14 04:28:25.6|Debug|Cardigann|Downloading Feed https://www.torrentdownload.info/
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:28:25.6|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:28:25.6|Info|ReleaseSearchService|Searching indexer(s): [BigFANGroup] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060]
+2026-12-14 04:28:25.6|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715
+2026-12-14 04:28:25.6|Debug|Cardigann|Adding request for BigFANGroup: https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 04:28:25.6|Debug|Cardigann|Downloading Feed https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 04:28:26.3|Debug|ReleaseSearchService|Total of 2 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050] from 1 indexer(s)
+2026-12-14 04:28:26.3|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
+2026-12-14 04:28:26.5|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 04:28:31.2|Debug|ReleaseSearchService|Total of 10 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050] from 1 indexer(s)
+2026-12-14 04:28:31.6|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 04:28:31.7|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=1716%2C1796%2C1797%2C1719%2C1778%2C1779%2C1780%2C1720%2C798%2C1724%2C1725%2C1730%2C1731%2C1726%2C1727%2C1815%2C1816%2C1728%2C1729%2C2230%2C2231%2C1732%2C1736%2C1737%2C1738%2C1739%2C1740%2C1741%2C1773%2C202%2C172%2C236%2C1742%2C1743%2C1744%2C1745%2C1746%2C1747%2C1748%2C1749%2C2175%2C2174%2C722%2C737%2C738%2C464%2C463%2C739%2C740%2C951%2C952%2C1821%2C1844%2C1822%2C1894%2C1895%2C460%2C1818%2C1819%2C1847%2C1824%2C1807%2C1829%2C1830%2C1831%2C1857%2C1859%2C1858%2C840%2C1860%2C1825%2C1826%2C1827%2C1828%2C1808%2C797%2C1805%2C1832%2C1833%2C1834%2C1836%2C1837%2C1839%2C454%2C1838%2C1840%2C1841%2C2229%2C1809%2C1861%2C1862%2C1947%2C1946%2C1945%2C1944%2C1810%2C1864%2C1865%2C1871%2C1867%2C1869%2C1873%2C1811%2C1868%2C1875%2C1877%2C1878%2C1907%2C1880%2C1881%2C466%2C465%2C1866%2C406%2C1299%2C1884%2C1164%2C2513%2C1397%2C2512%2C1885%2C1163%2C2302%2C2303%2C1755%2C1757%2C1893%2C1890%2C2219%2C1660%2C506%2C1835%2C1625%2C1217%2C974%2C1444%2C2401%2C239%2C450%2C2301%2C123%2C1756%2C1758%2C1766%2C1754%2C860%2C453%2C1170%2C1759%2C1852%2C413%2C445%2C702%2C1990%2C1793%2C1141%2C1775%2C1227%2C475%2C1121%2C431%2C2378%2C2383%2C2305%2C1782%2C1787%2C1789%2C1791%2C1912%2C1189%2C2403%2C984%2C983%2C2352%2C2384%2C1142%2C1107%2C1228%2C988%2C1122%2C986%2C2379%2C2088%2C2304%2C1783%2C1788%2C1790%2C1792%2C1886%2C2509%2C2507%2C2263%2C2511%2C2264%2C2262%2C2261%2C1887%2C2531%2C2400%2C1812
+2026-12-14 04:28:31.7|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 04:28:32.0|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 04:28:32.0|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=655%2C1777%2C2530%2C2529%2C1781%2C2508%2C2426%2C2351%2C2306%2C1795%2C2271%2C1913%2C1784%2C1892%2C2266%2C518%2C2236%2C1909%2C1927%2C2240%2C2248%2C2244%2C148
+2026-12-14 04:28:34.0|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 04:28:34.0|Debug|ReleaseSearchService|Total of 148 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010] from 1 indexer(s)
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:43:55.6|Info|ReleaseSearchService|Searching indexer(s): [BigFANGroup] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060]
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:43:55.6|Debug|Cardigann|Adding request for BigFANGroup: https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 04:43:55.6|Debug|Cardigann|Downloading Feed https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 04:43:55.6|Info|ReleaseSearchService|Searching indexer(s): [RuTracker.org] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010]
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:43:55.6|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:43:55.6|Info|ReleaseSearchService|Searching indexer(s): [The Pirate Bay] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050]
+2026-12-14 04:43:55.6|Debug|Cardigann|Adding request for The Pirate Bay: https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 04:43:55.6|Debug|Cardigann|Downloading Feed https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 04:43:55.6|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:43:55.7|Info|ReleaseSearchService|Searching indexer(s): [Torrent9] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:43:55.7|Debug|Cardigann|Adding request for Torrent9: https://www7.torrent9.to/home/
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:43:55.7|Debug|Cardigann|Downloading Feed https://www7.torrent9.to/home/
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:43:55.7|Info|ReleaseSearchService|Searching indexer(s): [TorrentDownload] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050]
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:43:55.7|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:43:55.7|Info|ReleaseSearchService|Searching indexer(s): [dmhy] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 04:43:55.7|Debug|Cardigann|Adding request for TorrentDownload: https://www.torrentdownload.info/
+2026-12-14 04:43:55.7|Debug|Cardigann|Downloading Feed https://www.torrentdownload.info/
+2026-12-14 04:43:55.7|Debug|Cardigann|Adding request for dmhy: https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 04:43:55.7|Debug|Cardigann|Downloading Feed https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 04:43:56.4|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 04:44:01.2|Debug|ReleaseSearchService|Total of 2 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050] from 1 indexer(s)
+2026-12-14 04:44:01.4|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
+2026-12-14 04:44:01.6|Debug|ReleaseSearchService|Total of 10 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050] from 1 indexer(s)
+2026-12-14 04:44:01.6|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 04:44:01.8|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 04:44:03.2|Debug|FlareSolverr|Cloudflare Detected, Applying FlareSolverr Proxy FlareSolverr to request https://rutracker.net/forum/login.php
+2026-12-14 04:44:48.5|Warn|RuTracker|Invalid Credentials for RuTracker.org [https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715]
+
+[v3.1.0.5799] NzbDrone.Core.Indexers.Exceptions.IndexerAuthException: Форум временно отключен на профилактические работы до 04:45 MSK
+   at NzbDrone.Core.Indexers.Definitions.RuTracker.DoLogin() in ./NzbDrone.Core/Indexers/Definitions/RuTracker.cs:line 111
+   at NzbDrone.Core.Indexers.HttpIndexerBase`1.FetchIndexerResponse(IndexerRequest request) in ./NzbDrone.Core/Indexers/HttpIndexerBase.cs:line 683
+   at NzbDrone.Core.Indexers.HttpIndexerBase`1.FetchPage(IndexerRequest request, IParseIndexerResponse parser) in ./NzbDrone.Core/Indexers/HttpIndexerBase.cs:line 592
+   at NzbDrone.Core.Indexers.HttpIndexerBase`1.FetchReleases(Func`2 pageableRequestChainSelector, SearchCriteriaBase searchCriteria, Boolean isRecent) in ./NzbDrone.Core/Indexers/HttpIndexerBase.cs:line 433
+
+
+2026-12-14 04:44:48.6|Debug|ReleaseSearchService|Total of 0 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010] from 1 indexer(s)
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:59:55.8|Info|ReleaseSearchService|Searching indexer(s): [The Pirate Bay] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050]
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:59:55.8|Debug|Cardigann|Adding request for The Pirate Bay: https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 04:59:55.8|Debug|Cardigann|Downloading Feed https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:59:55.8|Info|ReleaseSearchService|Searching indexer(s): [dmhy] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 04:59:55.8|Debug|Cardigann|Adding request for dmhy: https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 04:59:55.8|Debug|Cardigann|Downloading Feed https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 04:59:55.8|Info|ReleaseSearchService|Searching indexer(s): [RuTracker.org] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010]
+2026-12-14 04:59:55.8|Info|ReleaseSearchService|Searching indexer(s): [BigFANGroup] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060]
+2026-12-14 04:59:55.8|Debug|Cardigann|Adding request for BigFANGroup: https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 04:59:55.8|Debug|Cardigann|Downloading Feed https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 04:59:55.8|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:59:55.8|Info|ReleaseSearchService|Searching indexer(s): [Torrent9] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 04:59:55.8|Debug|Cardigann|Adding request for Torrent9: https://www7.torrent9.to/home/
+2026-12-14 04:59:55.8|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 04:59:55.8|Debug|Cardigann|Downloading Feed https://www7.torrent9.to/home/
+2026-12-14 04:59:55.8|Info|ReleaseSearchService|Searching indexer(s): [TorrentDownload] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050]
+2026-12-14 04:59:55.8|Debug|Cardigann|Adding request for TorrentDownload: https://www.torrentdownload.info/
+2026-12-14 04:59:55.8|Debug|Cardigann|Downloading Feed https://www.torrentdownload.info/
+2026-12-14 05:00:01.4|Debug|ReleaseSearchService|Total of 2 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050] from 1 indexer(s)
+2026-12-14 05:00:01.6|Debug|ReleaseSearchService|Total of 10 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050] from 1 indexer(s)
+2026-12-14 05:00:01.7|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 05:00:01.7|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
+2026-12-14 05:00:02.0|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 05:00:02.2|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:00:02.2|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=1716%2C1796%2C1797%2C1719%2C1778%2C1779%2C1780%2C1720%2C798%2C1724%2C1725%2C1730%2C1731%2C1726%2C1727%2C1815%2C1816%2C1728%2C1729%2C2230%2C2231%2C1732%2C1736%2C1737%2C1738%2C1739%2C1740%2C1741%2C1773%2C202%2C172%2C236%2C1742%2C1743%2C1744%2C1745%2C1746%2C1747%2C1748%2C1749%2C2175%2C2174%2C722%2C737%2C738%2C464%2C463%2C739%2C740%2C951%2C952%2C1821%2C1844%2C1822%2C1894%2C1895%2C460%2C1818%2C1819%2C1847%2C1824%2C1807%2C1829%2C1830%2C1831%2C1857%2C1859%2C1858%2C840%2C1860%2C1825%2C1826%2C1827%2C1828%2C1808%2C797%2C1805%2C1832%2C1833%2C1834%2C1836%2C1837%2C1839%2C454%2C1838%2C1840%2C1841%2C2229%2C1809%2C1861%2C1862%2C1947%2C1946%2C1945%2C1944%2C1810%2C1864%2C1865%2C1871%2C1867%2C1869%2C1873%2C1811%2C1868%2C1875%2C1877%2C1878%2C1907%2C1880%2C1881%2C466%2C465%2C1866%2C406%2C1299%2C1884%2C1164%2C2513%2C1397%2C2512%2C1885%2C1163%2C2302%2C2303%2C1755%2C1757%2C1893%2C1890%2C2219%2C1660%2C506%2C1835%2C1625%2C1217%2C974%2C1444%2C2401%2C239%2C450%2C2301%2C123%2C1756%2C1758%2C1766%2C1754%2C860%2C453%2C1170%2C1759%2C1852%2C413%2C445%2C702%2C1990%2C1793%2C1141%2C1775%2C1227%2C475%2C1121%2C431%2C2378%2C2383%2C2305%2C1782%2C1787%2C1789%2C1791%2C1912%2C1189%2C2403%2C984%2C983%2C2352%2C2384%2C1142%2C1107%2C1228%2C988%2C1122%2C986%2C2379%2C2088%2C2304%2C1783%2C1788%2C1790%2C1792%2C1886%2C2509%2C2507%2C2263%2C2511%2C2264%2C2262%2C2261%2C1887%2C2531%2C2400%2C1812
+2026-12-14 05:00:02.6|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:00:02.6|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=655%2C1777%2C2530%2C2529%2C1781%2C2508%2C2426%2C2351%2C2306%2C1795%2C2271%2C1913%2C1784%2C1892%2C2266%2C518%2C2236%2C1909%2C1927%2C2240%2C2248%2C2244%2C148
+2026-12-14 05:00:04.7|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:00:04.7|Debug|ReleaseSearchService|Total of 148 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010] from 1 indexer(s)
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:15:25.9|Info|ReleaseSearchService|Searching indexer(s): [Torrent9] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 05:15:25.9|Debug|Cardigann|Adding request for Torrent9: https://www7.torrent9.to/home/
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:15:25.9|Debug|Cardigann|Downloading Feed https://www7.torrent9.to/home/
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:15:25.9|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:15:25.9|Info|ReleaseSearchService|Searching indexer(s): [The Pirate Bay] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050]
+2026-12-14 05:15:25.9|Info|ReleaseSearchService|Searching indexer(s): [RuTracker.org] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010]
+2026-12-14 05:15:25.9|Info|ReleaseSearchService|Searching indexer(s): [TorrentDownload] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050]
+2026-12-14 05:15:25.9|Debug|Cardigann|Adding request for The Pirate Bay: https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 05:15:25.9|Debug|Cardigann|Downloading Feed https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 05:15:25.9|Debug|Cardigann|Adding request for TorrentDownload: https://www.torrentdownload.info/
+2026-12-14 05:15:25.9|Debug|Cardigann|Downloading Feed https://www.torrentdownload.info/
+2026-12-14 05:15:25.9|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715
+2026-12-14 05:15:26.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:15:26.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:15:26.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:15:26.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:15:26.0|Info|ReleaseSearchService|Searching indexer(s): [BigFANGroup] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060]
+2026-12-14 05:15:26.0|Debug|Cardigann|Adding request for BigFANGroup: https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 05:15:26.0|Debug|Cardigann|Downloading Feed https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 05:15:26.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:15:26.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:15:26.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:15:26.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:15:26.0|Info|ReleaseSearchService|Searching indexer(s): [dmhy] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 05:15:26.0|Debug|Cardigann|Adding request for dmhy: https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 05:15:26.0|Debug|Cardigann|Downloading Feed https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 05:15:26.8|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 05:15:30.4|Debug|ReleaseSearchService|Total of 2 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050] from 1 indexer(s)
+2026-12-14 05:15:31.2|Debug|ReleaseSearchService|Total of 10 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050] from 1 indexer(s)
+2026-12-14 05:15:31.2|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
+2026-12-14 05:15:31.8|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:15:31.8|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=1716%2C1796%2C1797%2C1719%2C1778%2C1779%2C1780%2C1720%2C798%2C1724%2C1725%2C1730%2C1731%2C1726%2C1727%2C1815%2C1816%2C1728%2C1729%2C2230%2C2231%2C1732%2C1736%2C1737%2C1738%2C1739%2C1740%2C1741%2C1773%2C202%2C172%2C236%2C1742%2C1743%2C1744%2C1745%2C1746%2C1747%2C1748%2C1749%2C2175%2C2174%2C722%2C737%2C738%2C464%2C463%2C739%2C740%2C951%2C952%2C1821%2C1844%2C1822%2C1894%2C1895%2C460%2C1818%2C1819%2C1847%2C1824%2C1807%2C1829%2C1830%2C1831%2C1857%2C1859%2C1858%2C840%2C1860%2C1825%2C1826%2C1827%2C1828%2C1808%2C797%2C1805%2C1832%2C1833%2C1834%2C1836%2C1837%2C1839%2C454%2C1838%2C1840%2C1841%2C2229%2C1809%2C1861%2C1862%2C1947%2C1946%2C1945%2C1944%2C1810%2C1864%2C1865%2C1871%2C1867%2C1869%2C1873%2C1811%2C1868%2C1875%2C1877%2C1878%2C1907%2C1880%2C1881%2C466%2C465%2C1866%2C406%2C1299%2C1884%2C1164%2C2513%2C1397%2C2512%2C1885%2C1163%2C2302%2C2303%2C1755%2C1757%2C1893%2C1890%2C2219%2C1660%2C506%2C1835%2C1625%2C1217%2C974%2C1444%2C2401%2C239%2C450%2C2301%2C123%2C1756%2C1758%2C1766%2C1754%2C860%2C453%2C1170%2C1759%2C1852%2C413%2C445%2C702%2C1990%2C1793%2C1141%2C1775%2C1227%2C475%2C1121%2C431%2C2378%2C2383%2C2305%2C1782%2C1787%2C1789%2C1791%2C1912%2C1189%2C2403%2C984%2C983%2C2352%2C2384%2C1142%2C1107%2C1228%2C988%2C1122%2C986%2C2379%2C2088%2C2304%2C1783%2C1788%2C1790%2C1792%2C1886%2C2509%2C2507%2C2263%2C2511%2C2264%2C2262%2C2261%2C1887%2C2531%2C2400%2C1812
+2026-12-14 05:15:31.8|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 05:15:32.2|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:15:32.2|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=655%2C1777%2C2530%2C2529%2C1781%2C2508%2C2426%2C2351%2C2306%2C1795%2C2271%2C1913%2C1784%2C1892%2C2266%2C518%2C2236%2C1909%2C1927%2C2240%2C2248%2C2244%2C148
+2026-12-14 05:15:34.3|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:15:34.4|Debug|ReleaseSearchService|Total of 148 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010] from 1 indexer(s)
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:30:56.0|Info|ReleaseSearchService|Searching indexer(s): [The Pirate Bay] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050]
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:30:56.0|Info|ReleaseSearchService|Searching indexer(s): [Torrent9] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 05:30:56.0|Debug|Cardigann|Adding request for Torrent9: https://www7.torrent9.to/home/
+2026-12-14 05:30:56.0|Debug|Cardigann|Downloading Feed https://www7.torrent9.to/home/
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:30:56.0|Info|ReleaseSearchService|Searching indexer(s): [BigFANGroup] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060]
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:30:56.0|Info|ReleaseSearchService|Searching indexer(s): [TorrentDownload] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050]
+2026-12-14 05:30:56.0|Debug|Cardigann|Adding request for The Pirate Bay: https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:30:56.0|Debug|Cardigann|Downloading Feed https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 05:30:56.0|Debug|Cardigann|Adding request for BigFANGroup: https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:30:56.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:30:56.0|Info|ReleaseSearchService|Searching indexer(s): [dmhy] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 05:30:56.0|Debug|Cardigann|Adding request for dmhy: https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 05:30:56.0|Debug|Cardigann|Downloading Feed https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 05:30:56.0|Debug|Cardigann|Adding request for TorrentDownload: https://www.torrentdownload.info/
+2026-12-14 05:30:56.0|Debug|Cardigann|Downloading Feed https://www.torrentdownload.info/
+2026-12-14 05:30:56.0|Debug|Cardigann|Downloading Feed https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 05:30:56.0|Info|ReleaseSearchService|Searching indexer(s): [RuTracker.org] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010]
+2026-12-14 05:30:56.0|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715
+2026-12-14 05:31:01.6|Debug|ReleaseSearchService|Total of 10 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050] from 1 indexer(s)
+2026-12-14 05:31:01.7|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
+2026-12-14 05:31:01.8|Debug|ReleaseSearchService|Total of 2 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050] from 1 indexer(s)
+2026-12-14 05:31:02.1|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 05:31:02.2|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 05:31:02.3|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:31:02.3|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=1716%2C1796%2C1797%2C1719%2C1778%2C1779%2C1780%2C1720%2C798%2C1724%2C1725%2C1730%2C1731%2C1726%2C1727%2C1815%2C1816%2C1728%2C1729%2C2230%2C2231%2C1732%2C1736%2C1737%2C1738%2C1739%2C1740%2C1741%2C1773%2C202%2C172%2C236%2C1742%2C1743%2C1744%2C1745%2C1746%2C1747%2C1748%2C1749%2C2175%2C2174%2C722%2C737%2C738%2C464%2C463%2C739%2C740%2C951%2C952%2C1821%2C1844%2C1822%2C1894%2C1895%2C460%2C1818%2C1819%2C1847%2C1824%2C1807%2C1829%2C1830%2C1831%2C1857%2C1859%2C1858%2C840%2C1860%2C1825%2C1826%2C1827%2C1828%2C1808%2C797%2C1805%2C1832%2C1833%2C1834%2C1836%2C1837%2C1839%2C454%2C1838%2C1840%2C1841%2C2229%2C1809%2C1861%2C1862%2C1947%2C1946%2C1945%2C1944%2C1810%2C1864%2C1865%2C1871%2C1867%2C1869%2C1873%2C1811%2C1868%2C1875%2C1877%2C1878%2C1907%2C1880%2C1881%2C466%2C465%2C1866%2C406%2C1299%2C1884%2C1164%2C2513%2C1397%2C2512%2C1885%2C1163%2C2302%2C2303%2C1755%2C1757%2C1893%2C1890%2C2219%2C1660%2C506%2C1835%2C1625%2C1217%2C974%2C1444%2C2401%2C239%2C450%2C2301%2C123%2C1756%2C1758%2C1766%2C1754%2C860%2C453%2C1170%2C1759%2C1852%2C413%2C445%2C702%2C1990%2C1793%2C1141%2C1775%2C1227%2C475%2C1121%2C431%2C2378%2C2383%2C2305%2C1782%2C1787%2C1789%2C1791%2C1912%2C1189%2C2403%2C984%2C983%2C2352%2C2384%2C1142%2C1107%2C1228%2C988%2C1122%2C986%2C2379%2C2088%2C2304%2C1783%2C1788%2C1790%2C1792%2C1886%2C2509%2C2507%2C2263%2C2511%2C2264%2C2262%2C2261%2C1887%2C2531%2C2400%2C1812
+2026-12-14 05:31:03.1|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:31:03.2|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=655%2C1777%2C2530%2C2529%2C1781%2C2508%2C2426%2C2351%2C2306%2C1795%2C2271%2C1913%2C1784%2C1892%2C2266%2C518%2C2236%2C1909%2C1927%2C2240%2C2248%2C2244%2C148
+2026-12-14 05:31:04.6|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:31:04.6|Debug|ReleaseSearchService|Total of 148 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010] from 1 indexer(s)
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:46:26.0|Info|ReleaseSearchService|Searching indexer(s): [dmhy] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:46:26.0|Debug|Cardigann|Adding request for dmhy: https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 05:46:26.0|Debug|Cardigann|Downloading Feed https://share.dmhy.org/topics/list?sort_id=0&order=date-desc&team_id=0
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:46:26.0|Info|ReleaseSearchService|Searching indexer(s): [The Pirate Bay] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050]
+2026-12-14 05:46:26.0|Debug|Cardigann|Adding request for The Pirate Bay: https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 05:46:26.0|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:46:26.1|Debug|Cardigann|Downloading Feed https://apibay.org/precompiled/data_top100_recent.json
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:46:26.1|Info|ReleaseSearchService|Searching indexer(s): [BigFANGroup] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060]
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:46:26.1|Info|ReleaseSearchService|Searching indexer(s): [Torrent9] for Term: [], Offset: 0, Limit: 100, Categories: [3000]
+2026-12-14 05:46:26.1|Debug|Cardigann|Adding request for BigFANGroup: https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 05:46:26.1|Debug|Cardigann|Downloading Feed https://bigfangroup.org/browse.php?ajax=1&year=1
+2026-12-14 05:46:26.1|Debug|Cardigann|Adding request for Torrent9: https://www7.torrent9.to/home/
+2026-12-14 05:46:26.1|Debug|Cardigann|Downloading Feed https://www7.torrent9.to/home/
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer MixtapeTorrent till 12/14/2026 13:40:28 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer Torrent Downloads till 12/14/2026 18:50:55 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer World-torrent till 12/14/2026 13:38:00 due to recent failures.
+2026-12-14 05:46:26.1|Debug|IndexerFactory|Temporarily ignoring indexer Zamunda RIP till 12/14/2026 15:15:25 due to recent failures.
+2026-12-14 05:46:26.1|Info|ReleaseSearchService|Searching indexer(s): [TorrentDownload] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050]
+2026-12-14 05:46:26.1|Info|ReleaseSearchService|Searching indexer(s): [RuTracker.org] for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010]
+2026-12-14 05:46:26.1|Debug|Cardigann|Adding request for TorrentDownload: https://www.torrentdownload.info/
+2026-12-14 05:46:26.1|Debug|Cardigann|Downloading Feed https://www.torrentdownload.info/
+2026-12-14 05:46:26.1|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=185%2C809%2C2413%2C1501%2C1580%2C525%2C2326%2C574%2C1036%2C400%2C2389%2C2388%2C2387%2C661%2C2348%2C2327%2C695%2C399%2C402%2C467%2C490%2C499%2C2137%2C2127%2C2324%2C2325%2C2342%2C530%2C2152%2C2328%2C1350%2C403%2C1279%2C716%2C2165%2C401%2C409%2C560%2C794%2C556%2C2307%2C557%2C2308%2C558%2C793%2C1395%2C1396%2C436%2C2309%2C2310%2C2311%2C969%2C1125%2C1130%2C1131%2C1132%2C1133%2C2084%2C1128%2C1129%2C1856%2C2430%2C1283%2C2085%2C1282%2C1284%2C1285%2C1138%2C1136%2C1137%2C1849%2C1126%2C1127%2C1134%2C1135%2C2018%2C855%2C408%2C441%2C1173%2C1486%2C1172%2C446%2C909%2C1665%2C1760%2C1764%2C1767%2C1769%2C1765%2C1771%2C1770%2C1768%2C1774%2C1772%2C2233%2C416%2C2377%2C468%2C691%2C469%2C786%2C785%2C1631%2C1499%2C715%2C1388%2C282%2C796%2C784%2C783%2C2331%2C2431%2C880%2C1215%2C1220%2C1221%2C1334%2C1216%2C1223%2C1224%2C1225%2C1226%2C782%2C577%2C1842%2C1648%2C134%2C965%2C2495%2C424%2C1361%2C425%2C1635%2C1634%2C2497%2C428%2C1362%2C429%2C735%2C1753%2C2232%2C714%2C1331%2C1330%2C1219%2C1452%2C2275%2C2270%2C1351%2C2499%2C2503%2C2504%2C2502%2C2501%2C2505%2C2500%2C2267%2C2277%2C2278%2C2279%2C2280%2C2281%2C2282%2C2353%2C2284%2C2285%2C2283%2C2286%2C2287%2C2268%2C2293%2C2292%2C2290%2C2289%2C2288%2C2269%2C2297%2C2295%2C2296%2C2298%2C1698%2C1702%2C1703%2C1704%2C1705%2C1706%2C1707%2C2329%2C2330%2C1708%2C1709%2C1710%2C1711%2C1712%2C1713%2C731%2C1799%2C1714%2C1715
+2026-12-14 05:46:31.8|Debug|ReleaseSearchService|Total of 2 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3050] from 1 indexer(s)
+2026-12-14 05:46:31.8|Debug|ReleaseSearchService|Total of 10 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010, 3050] from 1 indexer(s)
+2026-12-14 05:46:32.0|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3060] from 1 indexer(s)
+2026-12-14 05:46:32.1|Debug|ReleaseSearchService|Total of 15 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 05:46:32.2|Debug|ReleaseSearchService|Total of 4 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000] from 1 indexer(s)
+2026-12-14 05:46:32.4|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:46:32.4|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=1716%2C1796%2C1797%2C1719%2C1778%2C1779%2C1780%2C1720%2C798%2C1724%2C1725%2C1730%2C1731%2C1726%2C1727%2C1815%2C1816%2C1728%2C1729%2C2230%2C2231%2C1732%2C1736%2C1737%2C1738%2C1739%2C1740%2C1741%2C1773%2C202%2C172%2C236%2C1742%2C1743%2C1744%2C1745%2C1746%2C1747%2C1748%2C1749%2C2175%2C2174%2C722%2C737%2C738%2C464%2C463%2C739%2C740%2C951%2C952%2C1821%2C1844%2C1822%2C1894%2C1895%2C460%2C1818%2C1819%2C1847%2C1824%2C1807%2C1829%2C1830%2C1831%2C1857%2C1859%2C1858%2C840%2C1860%2C1825%2C1826%2C1827%2C1828%2C1808%2C797%2C1805%2C1832%2C1833%2C1834%2C1836%2C1837%2C1839%2C454%2C1838%2C1840%2C1841%2C2229%2C1809%2C1861%2C1862%2C1947%2C1946%2C1945%2C1944%2C1810%2C1864%2C1865%2C1871%2C1867%2C1869%2C1873%2C1811%2C1868%2C1875%2C1877%2C1878%2C1907%2C1880%2C1881%2C466%2C465%2C1866%2C406%2C1299%2C1884%2C1164%2C2513%2C1397%2C2512%2C1885%2C1163%2C2302%2C2303%2C1755%2C1757%2C1893%2C1890%2C2219%2C1660%2C506%2C1835%2C1625%2C1217%2C974%2C1444%2C2401%2C239%2C450%2C2301%2C123%2C1756%2C1758%2C1766%2C1754%2C860%2C453%2C1170%2C1759%2C1852%2C413%2C445%2C702%2C1990%2C1793%2C1141%2C1775%2C1227%2C475%2C1121%2C431%2C2378%2C2383%2C2305%2C1782%2C1787%2C1789%2C1791%2C1912%2C1189%2C2403%2C984%2C983%2C2352%2C2384%2C1142%2C1107%2C1228%2C988%2C1122%2C986%2C2379%2C2088%2C2304%2C1783%2C1788%2C1790%2C1792%2C1886%2C2509%2C2507%2C2263%2C2511%2C2264%2C2262%2C2261%2C1887%2C2531%2C2400%2C1812
+2026-12-14 05:46:32.7|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:46:32.8|Debug|RuTracker|Downloading Feed https://rutracker.net/forum/tracker.php?nm=&f=655%2C1777%2C2530%2C2529%2C1781%2C2508%2C2426%2C2351%2C2306%2C1795%2C2271%2C1913%2C1784%2C1892%2C2266%2C518%2C2236%2C1909%2C1927%2C2240%2C2248%2C2244%2C148
+2026-12-14 05:46:34.7|Debug|FlareSolverr|CF Protection not detected, returning original response
+2026-12-14 05:46:34.8|Debug|ReleaseSearchService|Total of 149 reports were found for Term: [], Offset: 0, Limit: 100, Categories: [3000, 3030, 3040, 3010] from 1 indexer(s)

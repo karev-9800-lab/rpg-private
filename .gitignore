@@ -8,7 +8,7 @@ tasks.bk/**
 /navidrome/data/*
 /navidrome/slskd_data
 /navidrome/qbit-config/qBittorrent/logs/*
-/navidrome/lidarr_config/
+/navidrome/lidarr_config/*
 /bots/upwork/profile
 /nc/db/*
 /ollama/ollama_data/*
