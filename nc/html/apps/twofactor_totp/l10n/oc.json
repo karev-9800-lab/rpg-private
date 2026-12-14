@@ -1,8 +1,0 @@
-{ "translations": {
-    "Cancel" : "Cancel",
-    "Verify" : "Verificar",
-    "Authentication code" : "Còdi d’autentificacion",
-    "Submit" : "Transmetre",
-    "Enable TOTP" : "Activar TOTP"
-},"pluralForm" :"nplurals=2; plural=(n > 1);"
-}
