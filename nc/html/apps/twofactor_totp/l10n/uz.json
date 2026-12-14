@@ -1,8 +1,0 @@
-{ "translations": {
-    "Cancel" : "Bekor qilish",
-    "Verify" : "Verify",
-    "Authentication code" : "Autentifikatsiya kodi",
-    "Submit" : "Submit",
-    "Enable TOTP" : "Enable TOTP"
-},"pluralForm" :"nplurals=1; plural=0;"
-}

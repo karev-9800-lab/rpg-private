@@ -1,9 +1,0 @@
-{ "translations": {
-    "Authenticate with a TOTP app" : "Autentiser med to-faktor program",
-    "Cancel" : "Avbryt",
-    "Verify" : "Stadfest",
-    "Authentication code" : "Autentifikasjons kode",
-    "Submit" : "Send inn",
-    "Enable TOTP" : "Aktivere to-faktor pålogging"
-},"pluralForm" :"nplurals=2; plural=(n != 1);"
-}
