@@ -1,0 +1,188 @@
+============================================================
+📅 ГЕНЕРАЦИЯ ЗАДАЧ НА НЕДЕЛЮ (из БД)
+============================================================
+
+📊 Загрузка расписания из базы данных...
+❌ Ошибка получения расписания из БД: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+❌ Нет данных в расписании или ошибка подключения!
+   Проверьте:
+   1. Существует ли таблица schedule_tasks
+   2. Есть ли в ней записи с enabled = TRUE
+============================================================
+📅 ГЕНЕРАЦИЯ ЗАДАЧ НА НЕДЕЛЮ (из БД)
+============================================================
+
+📊 Загрузка расписания из базы данных...
+❌ Ошибка получения расписания из БД: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+❌ Нет данных в расписании или ошибка подключения!
+   Проверьте:
+   1. Существует ли таблица schedule_tasks
+   2. Есть ли в ней записи с enabled = TRUE
+============================================================
+📅 ГЕНЕРАЦИЯ ЗАДАЧ НА НЕДЕЛЮ (из БД)
+============================================================
+
+📊 Загрузка расписания из базы данных...
+❌ Ошибка получения расписания из БД: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+❌ Нет данных в расписании или ошибка подключения!
+   Проверьте:
+   1. Существует ли таблица schedule_tasks
+   2. Есть ли в ней записи с enabled = TRUE
+============================================================
+📅 ГЕНЕРАЦИЯ ЗАДАЧ НА НЕДЕЛЮ (из БД)
+============================================================
+
+📊 Загрузка расписания из базы данных...
+❌ Ошибка получения расписания из БД: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+❌ Нет данных в расписании или ошибка подключения!
+   Проверьте:
+   1. Существует ли таблица schedule_tasks
+   2. Есть ли в ней записи с enabled = TRUE
+2026-09-21 10:00:02,178 | INFO | 🎮 ГЕНЕРАЦИЯ НЕДЕЛИ (Нячанг UTC+7) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 339, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 293, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-09-28 10:00:02,039 | INFO | 🎮 ГЕНЕРАЦИЯ НЕДЕЛИ (Нячанг UTC+7) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 339, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 293, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-10-05 10:00:01,609 | INFO | 🎮 ГЕНЕРАЦИЯ НЕДЕЛИ (Нячанг UTC+7) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 339, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 293, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-10-19 10:00:01,654 | INFO | 🎮 ГЕНЕРАЦИЯ НЕДЕЛИ (Нячанг UTC+7) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 339, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 293, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-10-26 10:00:01,613 | INFO | 🌴 ГЕНЕРАЦИЯ НЕДЕЛИ СЕБУ (UTC+8) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 232, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 186, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-11-02 10:00:01,677 | INFO | 🌴 ГЕНЕРАЦИЯ НЕДЕЛИ СЕБУ (UTC+8) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 232, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 186, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-11-09 10:00:02,201 | INFO | 🌴 ГЕНЕРАЦИЯ НЕДЕЛИ СЕБУ (UTC+8) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 232, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 186, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-11-16 10:00:02,233 | INFO | 🌴 ГЕНЕРАЦИЯ НЕДЕЛИ СЕБУ (UTC+8) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 232, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 186, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-11-23 10:00:02,219 | INFO | 🌴 ГЕНЕРАЦИЯ НЕДЕЛИ СЕБУ (UTC+8) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 232, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 186, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-11-30 10:00:01,691 | INFO | 🌴 ГЕНЕРАЦИЯ НЕДЕЛИ СЕБУ (UTC+8) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 232, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 186, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-07 10:00:01,434 | INFO | 🌴 ГЕНЕРАЦИЯ НЕДЕЛИ СЕБУ (UTC+8) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 232, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 186, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-14 10:00:01,482 | INFO | 🌴 ГЕНЕРАЦИЯ НЕДЕЛИ СЕБУ (UTC+8) → 'Дисциплина'
+Traceback (most recent call last):
+  File "/app/generate_weekly_tasks.py", line 232, in <module>
+    main()
+  File "/app/generate_weekly_tasks.py", line 186, in main
+    client = caldav.DAVClient(
+             ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'

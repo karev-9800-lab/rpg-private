@@ -1,0 +1,180 @@
+2026-08-23 02:00:01,839|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-08-30 02:00:01,737|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-09-06 02:00:01,478|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-09-13 02:00:02,226|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-09-20 06:00:02,225|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-09-27 06:00:02,060|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-10-04 06:00:01,988|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-10-18 06:00:01,438|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-10-25 06:00:01,310|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-11-01 06:00:01,298|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-11-08 06:00:01,287|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-11-22 06:00:01,827|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-11-29 06:00:01,770|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL_ASSIST'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-06 06:00:02,067|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL_ASSIST'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-13 06:00:01,658|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL_ASSIST'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
