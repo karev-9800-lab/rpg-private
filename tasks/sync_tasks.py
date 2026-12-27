@@ -64,12 +64,15 @@ PENALTY_MULTIPLIER = 0.4
 
 
 def is_failed(description, has_completed=False):
-    """Проверяет что задача провалена.
-    Если задача уже выполнена (completed_at установлен) — не может быть failed."""
+    """Bilingual failed-marker detection.
+    A task is failed if its description contains a fail marker and it is not completed."""
     if has_completed:
         return False
-    return description and 'не выполнено' in description.lower()
-
+    desc = (description or '').lower()
+    markers = ['не выполнено', 'не сделано', 'пропущено',
+               'not complete', 'not completed', 'not done',
+               'incomplete', 'failed', 'skipped']
+    return any(m in desc for m in markers)
 
 def calculate_xp(title, priority, category):
     """Расчёт XP за задачу."""

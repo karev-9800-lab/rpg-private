@@ -1,71 +1,44 @@
-"""Главная точка входа: SSE listener + worker thread."""
-import logging, threading, queue, time
+import os, re, logging, requests
 from dotenv import load_dotenv
-
 load_dotenv()
+logging.basicConfig(level=logging.INFO,
+    format='%(asctime)s | %(levelname)s | %(name)s | %(message)s')
+log = logging.getLogger("assistant")
 
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s | %(levelname)s | %(name)s | %(message)s',
-    datefmt='%H:%M:%S'
-)
-logger = logging.getLogger('assistant')
-
+from rpg_system.llm import LLM
+from rpg_system.memory import Memory
+from rpg_system.conversation import Engine
 from ai_engine import AIEngine
-from ntfy_listener import NtfyListener
 from task_manager import TaskManager
-from goal_decomposer import GoalDecomposer
 from command_parser import CommandParser
+from ntfy_listener import NtfyListener
 
-def worker_loop(cmd_queue, ntfy, parser):
-    """Воркер в отдельном потоке — обрабатывает команды."""
-    logger.info("🔧 Worker запущен")
-    while True:
+def make_send():
+    base = os.getenv("NTFY_URL", "http://ntfy:2586").rstrip("/")
+    topic = os.getenv("NTFY_TOPIC", "rpg_hero")
+    def send(text, title="RPG"):
+        headers = {"Title": re.sub(r"[^\x00-\x7F]+", "", title).strip() or "RPG",
+                   "Tags": "bot", "Priority": "3"}
         try:
-            cmd = cmd_queue.get(timeout=1)
-        except queue.Empty:
-            continue
-        try:
-            ntfy.send_response("⏳ Обрабатываю команду...", title="Статус", priority=2)
-            response = parser.process(cmd)
-            ntfy.send_response(response)
+            requests.post(f"{base}/{topic}", data=text.encode("utf-8"),
+                          headers=headers, timeout=20, verify=False)
         except Exception as e:
-            logger.error(f"Ошибка worker: {e}")
-            ntfy.send_response(f"❌ Ошибка: {str(e)[:100]}")
+            log.error("ntfy send: %s", e)
+    return send
 
 def main():
-    logger.info("=" * 60)
-    logger.info("🤖 ИИ-АССИСТЕНТ (SSE + Worker Thread)")
-    logger.info("=" * 60)
-
-    ai = AIEngine()
-    tm = TaskManager()
-    gd = GoalDecomposer(ai, tm)
-    
-    # Сначала создаём ntfy и очередь
-    cmd_queue = queue.Queue(maxsize=20)
-    ntfy = NtfyListener(cmd_queue)
-    
-    # Теперь ntfy существует, можно безопасно передать ntfy.send_response
-    parser = CommandParser(ai, tm, gd, notify=ntfy.send_response)
-
-    logger.info(f"📡 Топик: {ntfy.topic} (SSE)")
-    logger.info(f"🤖 Fast model: {ai.fast_model}")
-
-    # Запуск worker в отдельном потоке
-    worker_thread = threading.Thread(
-        target=worker_loop,
-        args=(cmd_queue, ntfy, parser),
-        daemon=True
-    )
-    worker_thread.start()
-
-    # Основной поток — SSE стрим (блокирующий)
-    try:
-        ntfy.start_stream()
-    except KeyboardInterrupt:
-        logger.info("🛑 Остановка")
-        ntfy.stop()
+    log.info("🤖 Ассистент v2: каскад + память + чат")
+    send = make_send()
+    llm = LLM()
+    mem = Memory(llm)
+    legacy = CommandParser(AIEngine(), TaskManager(), None, send)
+    engine = Engine(llm, mem, send, legacy=legacy, topic=os.getenv("NTFY_TOPIC", "rpg_hero"))
+    log.info("🧠 brain=%s worker=%s reflex=%s", llm.brain, llm.worker, llm.reflex)
+    import threading
+    from rpg_system.sync_tasks import sync_loop
+    threading.Thread(target=sync_loop, daemon=True).start()
+    log.info("🔄 Sync CalDAV→DB запущен (каждые 15 мин)")
+    NtfyListener(on_message=engine.handle).listen()
 
 if __name__ == "__main__":
     main()

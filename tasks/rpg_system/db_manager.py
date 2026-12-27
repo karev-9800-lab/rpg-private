@@ -79,10 +79,16 @@ class DBManager:
 
     def upsert_tasks_batch(self, tasks):
         if not tasks: return 0
-        values = [(t.uid, t.title, t.description, t.due_date,
-                   t.category.value if hasattr(t.category,'value') else t.category,
-                   t.calendar_name, t.status.value if hasattr(t.status,'value') else t.status,
-                   t.completed_at, t.created_date, t.xp_reward) for t in tasks]
+        values = []
+        for t in tasks:
+            st = t.status.value if hasattr(t.status,'value') else t.status
+            xp = t.xp_reward or 0
+            if st == 'failed':
+                base = xp if xp > 0 else 20
+                xp = -int(base * 0.4) or -8
+            values.append((t.uid, t.title, t.description, t.due_date,
+                           t.category.value if hasattr(t.category,'value') else t.category,
+                           t.calendar_name, st, t.completed_at, t.created_date, xp))
         query = """INSERT INTO tasks_history
             (task_uuid,title,description,due_date,category,calendar_name,status,completed_at,created_date,xp_reward)
             VALUES %s ON CONFLICT (task_uuid) DO UPDATE SET

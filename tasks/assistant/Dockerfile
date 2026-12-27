@@ -9,6 +9,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+COPY rpg_system /app/rpg_system
 COPY *.py ./
 
 RUN mkdir -p /var/log/rpg

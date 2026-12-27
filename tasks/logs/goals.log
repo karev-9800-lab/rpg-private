@@ -178,3 +178,27 @@ Traceback (most recent call last):
     if self.url.username is not None:
        ^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-20 06:00:01,277|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL_ASSIST'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-27 06:00:01,259|INFO|🎯 ИИ-ДЕКОМПОЗИЦИЯ ЦЕЛЕЙ
+Traceback (most recent call last):
+  File "/app/analyze_goals.py", line 29, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/app/analyze_goals.py", line 10, in main
+    client = caldav.DAVClient(url=os.getenv('NEXTCLOUD_URL_ASSIST'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/caldav/davclient.py", line 383, in __init__
+    if self.url.username is not None:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'

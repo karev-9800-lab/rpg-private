@@ -76,6 +76,7 @@ services:
         condition: service_healthy
     networks:
       - rpg_network
+      - nc_nextcloud_network
   # 🆕 ИИ-ассистент
   rpg-assistant:
     build: ./assistant
